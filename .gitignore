@@ -1,0 +1,19 @@
+/target
+**/*.rs.bk
+Cargo.lock.bak
+.DS_Store
+*.log
+.env
+.env.*
+!.env.example
+node_modules/
+dist/
+packages/landing/.next/
+packages/landing/out/
+.turbo/
+examples/output/
+.tracers-cache/
+.tracers/cache/
+
+# tracers
+.tracers/cache/
