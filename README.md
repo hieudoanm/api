@@ -14,7 +14,56 @@ Scalar, Stoplight Elements, RapiDoc).
 
 ![api demo](assets/demo/png/terminal.png)
 
-## Quick start
+Topics: `openapi`, `rust`, `cli`, `postman`, `api-clients`, `wasm`, `mcp`
+
+## Table of Contents
+
+- [api](#api)
+  - [Table of Contents](#table-of-contents)
+  - [Features](#features)
+  - [Get Started](#get-started)
+    - [Install the CLI](#install-the-cli)
+    - [Quick start](#quick-start)
+  - [Repository layout](#repository-layout)
+  - [Commands](#commands)
+  - [Contributing](#contributing)
+  - [License](#license)
+
+## Features
+
+- **Ten client formats** — Postman, Bruno, Insomnia, Hoppscotch, REST Client,
+  Thunder Client, Yaak, Hurl, Kreya and curl, or `all` in one run.
+- **Browsable docs** — `api preview` emits standalone HTML doc sites (Swagger
+  UI, ReDoc, Scalar, Stoplight Elements, RapiDoc).
+- **Editor extensions** — VS Code, Zed and JetBrains plugins drive the same
+  converter through `@api/wasm` / the CLI.
+- **MCP server** — `api-mcp` exposes the converter tools over stdio JSON-RPC
+  for LLM clients.
+- **No-install web apps** — `/app/converter` and `/app/previewer` on the
+  landing page run the WASM build entirely in the browser.
+- **Batch friendly** — reads files or stdin (`-`); `examples.sh` regenerates
+  every format from `petstore.yaml`.
+
+## Get Started
+
+### Install the CLI
+
+```bash
+./scripts/install.sh [--cli|--vscode|--zed|--jetbrains]   # prebuilt release
+./scripts/install-local.sh [--cli|--vscode|--zed|--jetbrains]
+```
+
+Or from source:
+
+```bash
+cargo install --path crates/api-cli
+```
+
+Editor extensions live in `packages/extensions/`: `vscode` (`api-vscode`,
+WASM in-editor), `zed` (`api-zed`, embeds `api-core`), and `jetbrains`
+(`com.api.idea`, shells out to the `api` CLI).
+
+### Quick start
 
 ```bash
 cargo run -p api-cli -- convert examples/petstore.yaml --format all --out ./collections
@@ -38,6 +87,7 @@ See `packages/landing/docs/` for the full CLI reference.
 | ------------------ | -------------------------------------------------------------------------------------- |
 | `crates/api-core`  | Conversion engine: OpenAPI parsing, intermediate collection model, emitters.           |
 | `crates/api-cli`   | The `api` command-line binary on top of `api-core`.                                    |
+| `crates/api-mcp`   | MCP stdio server exposing the converter tools.                                         |
 | `crates/api-wasm`  | WebAssembly bindings over `api-core`, consumed by the landing app as `@api/wasm`.      |
 | `packages/landing` | Next.js static-export landing page + docs site → GitHub Pages at `/api`.               |
 | `assets/`          | Canonical branding/demo SVGs; PNGs are generated (`svg-to-png.sh`, `sync-assets.sh`).  |
@@ -61,3 +111,15 @@ pnpm lint && pnpm typecheck && pnpm test
 
 See `packages/landing/AGENTS.md` and `packages/landing/docs/` for the site and
 documentation conventions.
+
+## Contributing
+
+New client formats: add `crates/api-core/src/formats/<name>.rs`, register it
+in `formats/mod.rs` and `convert.rs`, and extend `ClientFormat` in `model.rs`.
+Docs live in `packages/landing/docs/` — update them when the CLI surface or
+formats change. Please read [`CONTRIBUTING.md`](CONTRIBUTING.md) and
+[`AGENTS.md`](AGENTS.md) first.
+
+## License
+
+[MIT](LICENSE)
