@@ -33,7 +33,7 @@
   ],
   "packageManager": "pnpm@12.25.1",
   "engines": {
-    "node": "26.13.1",
+    "node": "26.14.0",
     "vscode": "1.148.0"
   },
   "main": "./dist/extension.js",
