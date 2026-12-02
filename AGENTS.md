@@ -1,16 +1,11 @@
 # AGENTS.md — api
 
-Guidance for AI agents working in this repository.
+Converts OpenAPI 3.x specifications (JSON or YAML) into ready-to-import API
+client collections for Postman, Bruno, Insomnia, Hoppscotch, REST Client,
+Thunder Client, Yaak, Hurl, Kreya and curl. Inspired by hand-rolled Postman
+imports; see [`README.md`](./README.md).
 
-## What this is
-
-api converts OpenAPI 3.x specifications (JSON or YAML) into ready-to-import
-API client collections for Postman, Bruno, Insomnia, Hoppscotch, REST
-Client, Thunder Client, Yaak, Hurl, Kreya and curl. Inspired by
-hand-rolled Postman imports; see
-[`README.md`](./README.md).
-
-## Repository layout
+## Layout
 
 | Path                            | What it is                                                                                                                                       |
 | ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -55,10 +50,6 @@ Run locally: `cargo run -p api-cli -- convert openapi.yaml --format all`.
   `unwrap()` on I/O or external input.
 - `api-core` must not depend on clap/stdout concerns; `api-cli` owns argument
   parsing and I/O. Keep the dependency graph acyclic.
-- Keep test coverage at or above 80% lines and functions for new and changed
-  code — Rust: `cargo llvm-cov -p <crate> --summary-only`; landing:
-  `pnpm --filter @api/landing run test:coverage` (vitest enforces 80% on
-  statements, branches, functions and lines).
 - New client formats: add `crates/api-core/src/formats/<name>.rs`, register in
   `formats/mod.rs` and `convert.rs`, extend `ClientFormat` in `model.rs`.
 - Docs live in `packages/landing/docs/` as Markdown — update them when the
@@ -66,3 +57,12 @@ Run locally: `cargo run -p api-cli -- convert openapi.yaml --format all`.
 - Release binaries are named `cli-api-<target-triple>` (see `ci.yaml`
   `cli-build`); `scripts/install.sh` and `RELEASE.md` depend on that naming.
 - Do not commit secrets or `target/`.
+
+## Validation
+
+- `cargo clippy --workspace --all-targets -- -D warnings` and `cargo fmt --all`
+  must be clean.
+- Keep test coverage at or above 80% lines and functions for new and changed
+  code — Rust: `cargo llvm-cov -p <crate> --summary-only`; landing:
+  `pnpm --filter @api/landing run test:coverage` (vitest enforces 80% on
+  statements, branches, functions and lines).

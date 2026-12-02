@@ -3,7 +3,20 @@
 Thin `api` binary over `api-core` + `api-mcp`. See the root
 [`AGENTS.md`](../../AGENTS.md).
 
+## Layout
+
 - `src/main.rs` — clap derive CLI. Subcommands: `convert`, `preview`, `formats`, `mcp`.
+
+## Commands
+
+```bash
+cargo run -p api-cli -- --help
+cargo test --workspace
+cargo llvm-cov -p api-cli   # coverage gate
+```
+
+## Conventions
+
 - `convert <input>` — input is a file path or `-` for stdin (no URL fetching).
   `-o/--out` (alias `--output`, default `./api-collections`), `-f/--format`
   comma-separated or `all` (default `postman`), `--name`, `--base-url`.
@@ -19,5 +32,8 @@ Thin `api` binary over `api-core` + `api-mcp`. See the root
   logic itself.
 - Keep it thin: argument parsing + file/stdin I/O only; all conversion lives
   in `api-core`, all protocol handling in `api-mcp`.
-- `cargo run -p api-cli -- --help`; `cargo test --workspace`; keep coverage
-  at or above 80% lines and functions (`cargo llvm-cov -p api-cli`).
+
+## Validation
+
+- `cargo test --workspace` and coverage at or above 80% lines and functions
+  (`cargo llvm-cov -p api-cli`).

@@ -14,7 +14,16 @@ Zed extension for api: a Rust crate compiled to `wasm32-wasip2` that embeds
 | `Makefile`       | `build` / `package` / `lint` / `format` / `clean`                 |
 | `download/`      | `extension-zed-api.tar.gz` release artifact (gitignored)          |
 
-## Rules
+## Commands
+
+```bash
+make build      # wasm32-wasip2 debug build
+make package    # → download/extension-zed-api.tar.gz
+make lint       # clippy
+make format     # rustfmt
+```
+
+## Conventions
 
 - Build target is **`wasm32-wasip2`** (not `wasip1`, not
   `wasm32-unknown-unknown`). `make build`/`make package` handle it.
@@ -30,3 +39,7 @@ Zed extension for api: a Rust crate compiled to `wasm32-wasip2` that embeds
 - `ClientFormat::ALL` includes client **and** preview formats; `/api` accepts
   any of them plus `all` (via `convert_openapi_all`).
 - Release asset name is fixed: `extension-zed-api.tar.gz`.
+
+## Validation
+
+- `make lint` (clippy) and `make build` for `wasm32-wasip2` must pass.

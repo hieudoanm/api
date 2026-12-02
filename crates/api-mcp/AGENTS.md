@@ -3,6 +3,22 @@
 MCP (Model Context Protocol) server exposing api's OpenAPI→collection
 conversion as tools over stdio. Part of the `api-*` workspace.
 
+## Layout
+
+- `src/main.rs` — stdio JSON-RPC loop (`serve()`); protocol handling in
+  `handle_message`/`call_tool`.
+
+## Commands
+
+```bash
+cd crates
+cargo test -p api-mcp
+cargo llvm-cov -p api-mcp --summary-only   # lines+functions >= 80%
+cargo clippy -p api-mcp
+printf '%s\n' '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{}}' \
+  '{"jsonrpc":"2.0","id":2,"method":"tools/list"}' | ./target/debug/api mcp
+```
+
 ## Conventions
 
 - Newline-delimited JSON-RPC 2.0, protocol `2024-11-05` — matches what MCP
@@ -22,11 +38,4 @@ conversion as tools over stdio. Part of the `api-*` workspace.
 
 ## Validation
 
-```bash
-cd crates
-cargo test -p api-mcp
-cargo llvm-cov -p api-mcp --summary-only   # lines+functions >= 80%
-cargo clippy -p api-mcp
-printf '%s\n' '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{}}' \
-  '{"jsonrpc":"2.0","id":2,"method":"tools/list"}' | ./target/debug/api mcp
-```
+- `cargo test -p api-mcp` + the manual JSON-RPC smoke command above.

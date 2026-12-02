@@ -1,13 +1,8 @@
 # AGENTS.md — api landing page
 
-Guidance for AI agents working on the landing page (`packages/landing`). See the
-root `AGENTS.md` for repository-wide conventions.
-
-## Overview
-
 Next.js 16 (App Router) static-export site + Tailwind CSS v4 + DaisyUI, deployed
 to GitHub Pages at `https://hieudoanm.github.io/api` (project site —
-`basePath: "/api"`).
+`basePath: "/api"`). See the root `AGENTS.md` for repository-wide conventions.
 
 ## Layout
 
@@ -54,7 +49,6 @@ pnpm --filter @api/wasm run build:wasm
 - **Fonts:** Inter (sans) via `next/font` (`--font-inter`); mono stack
   `ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace`. Do not
   add other typefaces.
-
 - **Keep `output: "export"`** — the site must build to static HTML; no server
   features, no API routes, no `next/image` optimization.
 - **`basePath`/`assetPrefix` are `/api` in production only** (`''` in dev — see
@@ -82,6 +76,11 @@ pnpm --filter @api/wasm run build:wasm
 - **Coverage:** keep test coverage at or above 80% for new and changed code —
   `pnpm run test:coverage` enforces 80% on statements, branches, functions and
   lines (vitest v8 thresholds in `vitest.config.ts`).
+
+## Validation
+
+- `pnpm run lint`, `pnpm run typecheck`, `pnpm run test`, `pnpm run build` — the
+  same checks CI runs before the Pages deploy.
 
 ## Footer
 

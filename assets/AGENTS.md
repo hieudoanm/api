@@ -1,26 +1,30 @@
 # AGENTS.md — assets
 
-Rules for working in `assets/`.
+Canonical branding and demo media for api.
 
-## Sources of truth
+## Layout
 
-- `branding/svg/*.svg` are the canonical logo/OG sources. `branding/png/`
-  is generated output — never edit PNGs directly.
-- `demo/svg/demo.svg` is the animated terminal demo (SMIL `<animate>`);
-  `demo/svg/terminal.svg` is its static final frame. `demo/png/` and
+- `branding/svg/*.svg` — canonical logo/OG sources; `branding/png/` is
+  generated output, never edit PNGs directly.
+- `demo/svg/demo.svg` — animated terminal demo (SMIL `<animate>`);
+  `demo/svg/terminal.svg` is its static final frame; `demo/png/` and
   `demo/gif/` are generated.
+- `svg-to-png.sh` — renders `*/svg/*` → `*/png/*` (requires `rsvg-convert`).
+- `sync-assets.sh` — publishes branding into `packages/landing/public/`.
 
-## After editing an SVG
+## Commands
 
-1. Run `assets/svg-to-png.sh` (requires `rsvg-convert`) to regenerate the
-   sibling `png/` outputs.
-2. If the SVG feeds the landing page (`branding/*`), run
-   `assets/sync-assets.sh` to update `packages/landing/public/`.
-3. `demo.gif` has no in-repo generator — flag to the user that it needs
-   regeneration when `demo.svg` changes.
+```bash
+assets/svg-to-png.sh     # after editing any SVG
+assets/sync-assets.sh    # after editing branding SVGs
+```
 
-## Content rules
+## Conventions
 
+- After editing an SVG: run `svg-to-png.sh`, then `sync-assets.sh` if the
+  SVG feeds the landing page (`branding/*`).
+- `demo.gif` has no in-repo generator — flag to the user that it needs
+  regeneration when `demo.svg` changes.
 - Terminal/demo text must match real `api` behaviour:
   - Commands: `api convert <input> [-o dir] [-f formats] [--name] [--base-url]`,
     `api formats`, `api --version`. Input is a file path or `-` for stdin —
@@ -37,3 +41,8 @@ Rules for working in `assets/`.
   the font stack quote-free: ImageMagick's SVG renderer fails on quoted
   family names, so `favicon.ico` is built via `rsvg-convert` → PNG → `magick`
   instead of rendering the SVG directly.
+
+## Validation
+
+- Re-run both scripts after SVG edits and confirm the generated PNGs/GIF
+  targets are refreshed before committing.

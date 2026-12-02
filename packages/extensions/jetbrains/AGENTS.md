@@ -3,15 +3,6 @@
 JetBrains (IntelliJ Platform) plugin: **api → Convert/Preview OpenAPI Spec**.
 Kotlin, shells out to the `api` CLI — modeled on `mars/extensions/jetbrains`.
 
-## Commands
-
-```bash
-./gradlew runIde        # sandbox IDE with the plugin installed
-./gradlew buildPlugin   # → build/distributions/api-jetbrains-<version>.zip
-./gradlew test          # JUnit4 tests
-./gradlew koverVerify   # 80% line/branch gate on non-excluded classes
-```
-
 ## Layout
 
 - `src/main/kotlin/com/api/idea/ApiCli.kt` — pure helpers (format lists,
@@ -24,6 +15,15 @@ Kotlin, shells out to the `api` CLI — modeled on `mars/extensions/jetbrains`.
   (Settings → Tools → api).
 - `plugin.xml` — `com.api.idea`; `ToolsMenu` popup group `api`.
 
+## Commands
+
+```bash
+./gradlew runIde        # sandbox IDE with the plugin installed
+./gradlew buildPlugin   # → build/distributions/api-jetbrains-<version>.zip
+./gradlew test          # JUnit4 tests
+./gradlew koverVerify   # 80% line/branch gate on non-excluded classes
+```
+
 ## Conventions
 
 - The plugin requires the `api` CLI on PATH (or configured path); it does not
@@ -34,3 +34,7 @@ Kotlin, shells out to the `api` CLI — modeled on `mars/extensions/jetbrains`.
   with tests to stay above the 80% gate.
 - Gradle wrapper is committed; CI caches `~/.gradle` keyed on
   `**/*.gradle*` + wrapper properties.
+
+## Validation
+
+- `./gradlew test koverVerify` must pass before packaging.
