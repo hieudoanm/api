@@ -331,7 +331,7 @@ fn converts_to_yaak_sync_files() {
         .iter()
         .any(|path| path.starts_with("request-users-") && path.contains("get-user")));
 
-    let workspace: Value = serde_yml::from_str(
+    let workspace: Value = serde_saphyr::from_str(
         &files
             .iter()
             .find(|file| file.path == "workspace.yaml")
@@ -346,7 +346,7 @@ fn converts_to_yaak_sync_files() {
         .iter()
         .find(|file| file.path.contains("get-user"))
         .unwrap();
-    let request: Value = serde_yml::from_str(&get.content).unwrap();
+    let request: Value = serde_saphyr::from_str(&get.content).unwrap();
     assert_eq!(request["model"], "http_request");
     assert_eq!(request["method"], "GET");
     assert_eq!(request["url"], "${[ base_url ]}/users/:userId");

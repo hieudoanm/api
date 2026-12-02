@@ -610,7 +610,7 @@ fn yaak_covers_auth_and_body_variants() {
         files
             .iter()
             .filter(|f| f.path.starts_with("request-") && f.path.ends_with(".yaml"))
-            .map(|f| serde_yml::from_str::<Value>(&f.content).unwrap())
+            .map(|f| serde_saphyr::from_str::<Value>(&f.content).unwrap())
             .find(|value| value["name"].as_str().unwrap().contains(fragment))
             .unwrap_or_else(|| panic!("missing yaak request {fragment}"))
     };

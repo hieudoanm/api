@@ -98,7 +98,7 @@ fn yaml_file(format: ClientFormat, path: &str, value: &Value) -> ConversionFile 
     ConversionFile {
         format,
         path: path.to_string(),
-        content: serde_yml::to_string(value)
+        content: serde_saphyr::to_string(value)
             .unwrap_or_else(|_| serde_json::to_string_pretty(value).unwrap_or_default()),
     }
 }

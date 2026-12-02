@@ -14,7 +14,7 @@ pub fn parse_openapi(source: &str) -> Result<ApiCollection> {
     let value: Value = if trimmed.starts_with('{') || trimmed.starts_with('[') {
         serde_json::from_str(source).map_err(|e| crate::ApiConvertError::Parse(e.to_string()))?
     } else {
-        serde_yml::from_str(source).map_err(|e| crate::ApiConvertError::Parse(e.to_string()))?
+        serde_saphyr::from_str(source).map_err(|e| crate::ApiConvertError::Parse(e.to_string()))?
     };
 
     let openapi = value
