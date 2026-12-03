@@ -6,7 +6,7 @@ describe('Footer', () => {
   it('renders name, tagline, year and links', () => {
     render(
       <Footer
-        name="api-light"
+        name="api"
         tagline="OpenAPI to collections"
         githubUrl="https://github.com/hieudoanm/api"
       />

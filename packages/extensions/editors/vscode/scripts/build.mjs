@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const wasm = path.resolve(
   root,
-  '../../../crates/api-wasm/pkg/api_wasm_bg.wasm'
+  '../../../../crates/api-wasm/pkg/api_wasm_bg.wasm'
 );
 
 // api_wasm.js (wasm-bindgen glue) references import.meta.url, which does not

@@ -73,7 +73,7 @@
     }
   },
   "scripts": {
-    "build:wasm": "make -C ../../../crates/api-wasm build-wasm",
+    "build:wasm": "make -C ../../../../crates/api-wasm build-wasm",
     "build": "node scripts/build.mjs",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
