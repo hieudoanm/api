@@ -61,10 +61,10 @@ pnpm --filter @api/wasm run build:wasm
   raw `<a>` skips basePath handling and client-side routing. `<a>` is only for
   external links (`target="_blank" rel="noreferrer"`).
 - **DaisyUI + Tailwind v4** — `globals.css` has only `@import 'tailwindcss'`
-  plus official plugins; the `api` theme (set via `data-theme` on `<html>`) maps
-  `primary` to blue (`#2563eb`). Use DaisyUI components (`btn`, `badge`, `card`)
-  and theme tokens (`bg-base-100`, `text-base-content`, `text-primary`,
-  `bg-primary/10`) — no custom CSS.
+  plus official plugins; the `api-light`/`api-dark` themes (set via `data-theme`
+  on `<html>`) maps `primary` to blue (`#2563eb`). Use DaisyUI components
+  (`btn`, `badge`, `card`) and theme tokens (`bg-base-100`, `text-base-content`,
+  `text-primary`, `bg-primary/10`) — no custom CSS.
 - **Docs are Markdown**, rendered at build time — no MDX, no client JS. Links
   between docs use relative `.md` paths; `src/lib/docs.ts` rewrites them. Links
   escaping the docs tree are pointed at the GitHub repo blob.

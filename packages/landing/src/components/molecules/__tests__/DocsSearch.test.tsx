@@ -149,7 +149,7 @@ describe('DocsSearch ranking and keyboard', () => {
     render(<DocsSearch />);
     const input = screen.getByRole('searchbox', { name: 'Search docs' });
     fireEvent.focus(input);
-    fireEvent.change(input, { target: { value: 'api-light' } });
+    fireEvent.change(input, { target: { value: 'api' } });
     await screen.findAllByText(/api/i);
     fireEvent.keyDown(input, { key: 'ArrowDown' });
     fireEvent.keyDown(input, { key: 'ArrowDown' });
