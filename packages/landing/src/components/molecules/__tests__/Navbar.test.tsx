@@ -21,13 +21,13 @@ describe('Navbar', () => {
   it('renders name, links and the GitHub button', () => {
     render(
       <Navbar
-        name="api"
+        name="api-light"
         logoSrc="/logo.svg"
         links={links}
         githubUrl="https://github.com/x"
       />
     );
-    expect(screen.getByText('api')).toBeInTheDocument();
+    expect(screen.getByText('api-light')).toBeInTheDocument();
     expect(document.querySelector('img')).toHaveAttribute('src', '/logo.svg');
     expect(screen.getByRole('link', { name: 'Features' })).toHaveAttribute(
       'href',
@@ -46,7 +46,7 @@ describe('Navbar', () => {
   it('toggles a dropdown group open and closed', () => {
     render(
       <Navbar
-        name="api"
+        name="api-light"
         links={links}
         groups={groups}
         githubUrl="https://github.com/x"
@@ -66,7 +66,7 @@ describe('Navbar', () => {
   it('closes the dropdown after navigating', () => {
     render(
       <Navbar
-        name="api"
+        name="api-light"
         links={links}
         groups={groups}
         githubUrl="https://github.com/x"

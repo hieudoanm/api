@@ -4,7 +4,7 @@ import type { FC } from 'react';
 import { PiMoon, PiSun } from 'react-icons/pi';
 
 export const THEME_STORAGE_KEY = 'api-theme';
-export const LIGHT_THEME = 'api';
+export const LIGHT_THEME = 'api-light';
 export const DARK_THEME = 'api-dark';
 
 const toggleTheme = () => {
