@@ -34,7 +34,7 @@ interface Tok {
 }
 
 const TK: Record<TokKind, string> = {
-  prompt: 'text-accent select-none',
+  prompt: 'text-primary select-none',
   cmd: 'font-semibold text-sky-300',
   flag: 'text-amber-400',
   str: 'text-green-300',
