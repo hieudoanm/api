@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080" viewBox="0 0 1080 1080">
   <defs>
     <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
-      <path d="M32 0H0V32" fill="none" stroke="#E6E8ED" stroke-opacity=".045"/>
+      <path d="M32 0H0V32" fill="none" stroke="#e6e8ed" stroke-opacity=".045"/>
     </pattern>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#1B1E26"/>
@@ -13,24 +13,24 @@
   <rect width="1080" height="1080" fill="url(#grid)"/>
 
   <!-- Header -->
-  <g font-family="Arial, Helvetica, sans-serif" fill="#E6E8ED">
+  <g font-family="Arial, Helvetica, sans-serif" fill="#e6e8ed">
     <text x="72" y="76" font-size="17" font-weight="700" letter-spacing="3">API</text>
-    <text x="1008" y="76" text-anchor="end" font-size="12" letter-spacing="2" fill="#7D8492">github.com/hieudoanm/api</text>
+    <text x="1008" y="76" text-anchor="end" font-size="12" letter-spacing="2" fill="#e6e8ed">github.com/hieudoanm/api</text>
   </g>
-  <path d="M72 100H1008" stroke="#E6E8ED" stroke-opacity=".18"/>
+  <path d="M72 100H1008" stroke="#e6e8ed" stroke-opacity=".18"/>
 
   <!-- Mark in rounded box + title, centered as a group -->
   <g transform="translate(330 215)">
     <rect width="420" height="420" fill="#6FA8F5" rx="72"/>
-    <g transform="translate(84.00 84.00) scale(0.4922)" fill="#E6E8ED">
+    <g transform="translate(84.00 84.00) scale(0.4922)" fill="#181A20">
       <path d="M128 64c0-35.3 28.7-64 64-64L352 0l0 128c0 17.7 14.3 32 32 32l128 0 0 288c0 35.3-28.7 64-64 64l-256 0c-35.3 0-64-28.7-64-64l0-112 174.1 0-39 39c-9.4 9.4-9.4 24.6 0 33.9s24.6 9.4 33.9 0l80-80c9.4-9.4 9.4-24.6 0-33.9l-80-80c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9l39 39L128 288l0-224zm0 224l0 48L24 336c-13.3 0-24-10.7-24-24s10.7-24 24-24l104 0zM512 128l-128 0L384 0 512 128z"/>
     </g>
   </g>
-  <text x="540" y="780" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="96" font-weight="700" letter-spacing="10" fill="#E6E8ED">API</text>
+  <text x="540" y="780" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="96" font-weight="700" letter-spacing="10" fill="#e6e8ed">API</text>
 
   <!-- Footer -->
-  <path d="M72 940H1008" stroke="#E6E8ED" stroke-opacity=".18"/>
-  <g font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#7D8492" letter-spacing="1.5">
+  <path d="M72 940H1008" stroke="#e6e8ed" stroke-opacity=".18"/>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#e6e8ed" letter-spacing="1.5">
     <text x="72" y="978">@hieudoanm</text>
     <text x="1008" y="978" text-anchor="end">hieudoanm.github.io/api/</text>
   </g>
