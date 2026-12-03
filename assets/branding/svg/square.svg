@@ -9,6 +9,5 @@
   <text x="540" y="680" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-size="96" font-weight="700" fill="#E6E8ED">api</text>
   <text x="540" y="745" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-size="36" fill="#B0B5C0">OpenAPI → ready-to-import API client collections.</text>
   <rect x="290" y="800" width="500" height="2" fill="#292D37"/>
-  <text x="540" y="870" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="28" fill="#7D8492">rust · openapi · 10 client formats</text>
-  <text x="540" y="950" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-size="30" font-weight="600" fill="#6FA8F5">hieudoanm.github.io/api/</text>
+  <text x="540" y="880" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-size="30" font-weight="600" fill="#6FA8F5">hieudoanm.github.io/api/</text>
 </svg>
