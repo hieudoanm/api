@@ -40,7 +40,7 @@ const TK: Record<TokKind, string> = {
   str: 'text-green-300',
   key: 'text-violet-300',
   url: 'text-cyan-300',
-  dim: 'text-slate-400',
+  dim: 'text-base-content/50',
   ok: 'text-gray-200',
   err: 'text-red-400',
 };
@@ -286,13 +286,13 @@ const Home: NextPage = () => (
       />
 
       {/* formats */}
-      <section id="formats" className="bg-gray-50 py-20">
+      <section id="formats" className="bg-base-200 py-20">
         <div className="mx-auto w-full max-w-6xl px-5">
           <div className="mx-auto mb-12 max-w-2xl text-center">
             <h2 className="m-0 text-3xl leading-tight tracking-normal text-balance">
               Every format your team already imports.
             </h2>
-            <p className="mt-3 text-lg text-gray-500">
+            <p className="text-base-content/60 mt-3 text-lg">
               One spec, ten destinations — pick the client, or emit them all and
               let each teammate choose.
             </p>
@@ -324,7 +324,7 @@ const Home: NextPage = () => (
               </p>
             </div>
           </div>
-          <p className="mt-4 text-center text-sm text-gray-500">
+          <p className="text-base-content/60 mt-4 text-center text-sm">
             File names and schemas per format are documented in{' '}
             <Link href="/docs/api-reference/formats/" className="text-primary">
               Output formats
@@ -341,7 +341,7 @@ const Home: NextPage = () => (
             <h2 className="m-0 text-3xl leading-tight tracking-normal text-balance">
               From spec to sendable request in one command.
             </h2>
-            <p className="mt-3 text-lg text-gray-500">
+            <p className="text-base-content/60 mt-3 text-lg">
               Prebuilt binaries on the{' '}
               <Link href={`${GITHUB}/releases`} className="text-primary">
                 releases page
@@ -425,7 +425,7 @@ const Home: NextPage = () => (
               ]}
             />
           </div>
-          <p className="mt-8 text-center text-sm text-gray-500">
+          <p className="text-base-content/60 mt-8 text-center text-sm">
             Full docs at{' '}
             <Link href="/docs/" className="text-primary">
               /docs
