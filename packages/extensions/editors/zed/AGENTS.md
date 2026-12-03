@@ -1,4 +1,4 @@
-# AGENTS.md — `packages/extensions/zed`
+# AGENTS.md — `packages/extensions/editors/zed`
 
 Zed extension for api: a Rust crate compiled to `wasm32-wasip2` that embeds
 `api-core` (path dependency) and exposes assistant slash commands. Unlike

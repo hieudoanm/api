@@ -18,13 +18,13 @@ the next steps. Then in Zed:
 
 1. Open the command palette → **zed: install extension**.
 2. Choose **Install Dev Extension**.
-3. Select `~/Downloads/api/packages/extensions/zed`.
+3. Select `~/Downloads/api/packages/extensions/editors/zed`.
 
 ## Option 2: manual checkout
 
 ```sh
 git clone https://github.com/hieudoanm/api.git
-cd api/packages/extensions/zed
+cd api/packages/extensions/editors/zed
 ```
 
 Then in Zed: command palette → **zed: install extension** → **Install Dev
@@ -40,5 +40,5 @@ Extension** → select that directory.
 - Build fails — install the Rust toolchain (`rustup`) and retry; the extension
   compiles `api-core` on first load.
 - Dev extension missing after clone — make sure you selected
-  `packages/extensions/zed` (the directory containing `extension.toml`), not the
-  repository root.
+  `packages/extensions/editors/zed` (the directory containing `extension.toml`),
+  not the repository root.

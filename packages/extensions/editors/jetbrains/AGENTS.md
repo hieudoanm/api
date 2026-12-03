@@ -1,7 +1,7 @@
-# AGENTS.md — packages/extensions/jetbrains
+# AGENTS.md — packages/extensions/editors/jetbrains
 
 JetBrains (IntelliJ Platform) plugin: **api → Convert/Preview OpenAPI Spec**.
-Kotlin, shells out to the `api` CLI — modeled on `mars/extensions/jetbrains`.
+Kotlin, shells out to the `api` CLI — modeled on `mars/packages/extensions/editors/jetbrains`.
 
 ## Layout
 

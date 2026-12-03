@@ -7,7 +7,7 @@ members = [
   "crates/api-wasm",
 ]
 exclude = [
-  "packages/extensions/zed",
+  "packages/extensions/editors/zed",
 ]
 
 [workspace.package]

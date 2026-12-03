@@ -17,7 +17,7 @@ Usage: install.sh [--cli|--vscode|--zed|--jetbrains] [DEST]
   --cli        Install the api CLI binary (default)
   --vscode     Download the VS Code extension (extension-vscode-api.vsix) and install it
   --zed        Clone the repo and point you at the Zed dev extension
-               (packages/extensions/zed — api-core is a path dependency, so the
+               (packages/extensions/editors/zed — api-core is a path dependency, so the
                extension must be built from a full checkout)
   --jetbrains  Download the JetBrains plugin zip (extension-jetbrains-api.zip)
 
@@ -158,7 +158,7 @@ install_zed() {
     log "Cloning https://github.com/hieudoanm/api.git into $dest"
     git clone --depth 1 https://github.com/hieudoanm/api.git "$dest"
   fi
-  local zed_dir="$dest/packages/extensions/zed"
+  local zed_dir="$dest/packages/extensions/editors/zed"
   [ -f "$zed_dir/extension.toml" ] || die "Expected $zed_dir/extension.toml in the checkout"
   cat <<EOF
 

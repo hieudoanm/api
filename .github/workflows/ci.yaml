@@ -155,7 +155,7 @@ jobs:
         uses: actions/upload-artifact@v7.0.2
         with:
           name: extension-vscode-api
-          path: packages/extensions/vscode/build/*.vsix
+          path: packages/extensions/editors/vscode/build/*.vsix
           if-no-files-found: error
           retention-days: 7
 
@@ -175,17 +175,17 @@ jobs:
       - name: Cache cargo
         uses: Swatinem/rust-cache@v2.9.3
         with:
-          workspaces: packages/extensions/zed
+          workspaces: packages/extensions/editors/zed
 
       - name: Package Zed extension
-        working-directory: packages/extensions/zed
+        working-directory: packages/extensions/editors/zed
         run: make package
 
       - name: Upload extension artifact
         uses: actions/upload-artifact@v7.0.2
         with:
           name: extension-zed-api
-          path: packages/extensions/zed/download/*
+          path: packages/extensions/editors/zed/download/*
           if-no-files-found: error
           retention-days: 7
 
@@ -209,28 +209,28 @@ jobs:
           path: |
             ~/.gradle/caches
             ~/.gradle/wrapper
-          key: ${{ runner.os }}-gradle-${{ hashFiles('packages/extensions/jetbrains/**/*.gradle*', 'packages/extensions/jetbrains/gradle/wrapper/gradle-wrapper.properties') }}
+          key: ${{ runner.os }}-gradle-${{ hashFiles('packages/extensions/editors/jetbrains/**/*.gradle*', 'packages/extensions/editors/jetbrains/gradle/wrapper/gradle-wrapper.properties') }}
           restore-keys: ${{ runner.os }}-gradle-
 
       - name: Build plugin
-        working-directory: packages/extensions/jetbrains
+        working-directory: packages/extensions/editors/jetbrains
         run: ./gradlew buildPlugin --no-daemon --console=plain
 
       - name: Test plugin
-        working-directory: packages/extensions/jetbrains
+        working-directory: packages/extensions/editors/jetbrains
         run: ./gradlew test koverVerify --no-daemon --console=plain
 
       - name: Rename plugin artifact
         shell: bash
         run: |
-          cd packages/extensions/jetbrains/build/distributions
+          cd packages/extensions/editors/jetbrains/build/distributions
           for f in *.zip; do mv "$f" extension-jetbrains-api.zip; done
 
       - name: Upload extension artifact
         uses: actions/upload-artifact@v7.0.2
         with:
           name: extension-jetbrains-api
-          path: packages/extensions/jetbrains/build/distributions/*.zip
+          path: packages/extensions/editors/jetbrains/build/distributions/*.zip
           if-no-files-found: error
           retention-days: 7
 

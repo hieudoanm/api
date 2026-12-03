@@ -50,7 +50,7 @@ extension must be built from this repository checkout:
 
 1. `zed: install extension` in the command palette
 2. Choose **Install Dev Extension**
-3. Select `packages/extensions/zed` (must contain `extension.toml`,
+3. Select `packages/extensions/editors/zed` (must contain `extension.toml`,
    `Cargo.toml`, `src/`)
 
 Or copy the directory into `~/.config/zed/extensions/installed/api/` — the

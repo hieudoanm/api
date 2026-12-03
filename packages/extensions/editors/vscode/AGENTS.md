@@ -1,4 +1,4 @@
-# AGENTS.md — packages/extensions/vscode
+# AGENTS.md — packages/extensions/editors/vscode
 
 VS Code extension: **api: Convert OpenAPI Spec**. Converts OpenAPI 3.x JSON/YAML
 specs to API client collections and HTML docs previews with the same `@api/wasm`

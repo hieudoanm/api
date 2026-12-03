@@ -209,7 +209,7 @@ importers:
 
   crates/api-wasm: {}
 
-  packages/extensions/vscode:
+  packages/extensions/editors/vscode:
     dependencies:
       '@api/wasm':
         specifier: workspace:*

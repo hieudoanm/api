@@ -28,7 +28,7 @@ Kotlin, built with the `org.jetbrains.intellij` Gradle plugin.
 ## Build & run
 
 ```bash
-cd packages/extensions/jetbrains
+cd packages/extensions/editors/jetbrains
 ./gradlew runIde   # launches a sandbox IDE with the plugin installed
 ```
 
