@@ -1,6 +1,7 @@
 {
   "name": "api-vscode",
   "displayName": "api",
+  "icon": "icons/icon.png",
   "description": "Convert OpenAPI 3.x specs into API client collections (Postman, Bruno, Insomnia, and more)",
   "version": "0.0.1",
   "private": true,
