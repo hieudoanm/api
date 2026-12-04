@@ -7,11 +7,17 @@
 //! The core is [`handle_message`], which maps one JSON-RPC message to an
 //! optional response — testable without stdio. [`serve`] runs the stdio loop.
 
+use std::collections::HashMap;
 use std::io::{BufRead, Write};
 
 use serde_json::{json, Value};
 
-use api_core::{convert_openapi, parse_openapi, ClientFormat, ConvertOptions};
+use api_core::{
+    convert_openapi, merge_variables, parse_http, parse_http_env, parse_openapi, prepare_http,
+    select_http, ClientFormat, ConvertOptions, HttpFile,
+};
+
+pub mod http_exec;
 
 const PROTOCOL_VERSION: &str = "2024-11-05";
 const SERVER_NAME: &str = "api";
@@ -47,6 +53,45 @@ fn tools() -> Value {
                     "formats": {"type": "string", "description": "Comma-separated formats or \"all\" (default \"postman\")"},
                     "name": {"type": "string", "description": "Collection name override (default: info.title)"},
                     "base_url": {"type": "string", "description": "Base URL override for all requests"}
+                }
+            }
+        },
+        {
+            "name": "http_parse",
+            "description": "Parse a `.http` request file (REST Client / JetBrains Http Client format) and return its requests and `@file` variables. Provide `source` (file text) or `path` (file on disk).",
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "source": {"type": "string", "description": ".http file text"},
+                    "path": {"type": "string", "description": "Path to a .http file"}
+                }
+            }
+        },
+        {
+            "name": "http_prepare",
+            "description": "Parse a `.http` file, resolve `{{variables}}` and return the prepared request(s) without executing them. `request` selects by name or 1-based index (omit/\"all\" for every request); `vars` is a JSON object of extra variables; `env_file` loads KEY=VALUE pairs. File `@vars` override env_file; `vars` overrides everything.",
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "source": {"type": "string", "description": ".http file text"},
+                    "path": {"type": "string", "description": "Path to a .http file"},
+                    "request": {"type": "string", "description": "Request name or 1-based index (default: all)"},
+                    "vars": {"type": "object", "description": "Extra variables, highest precedence"},
+                    "env_file": {"type": "string", "description": "Path to a KEY=VALUE env file"}
+                }
+            }
+        },
+        {
+            "name": "http_run",
+            "description": "Parse a `.http` file, resolve variables and execute the selected request(s) over HTTP(S). Returns status, headers, body and elapsed time per request. Non-2xx statuses are returned, not errors; transport failures appear as `error` on that request.",
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "source": {"type": "string", "description": ".http file text"},
+                    "path": {"type": "string", "description": "Path to a .http file"},
+                    "request": {"type": "string", "description": "Request name or 1-based index (default: all)"},
+                    "vars": {"type": "object", "description": "Extra variables, highest precedence"},
+                    "env_file": {"type": "string", "description": "Path to a KEY=VALUE env file"}
                 }
             }
         }
@@ -122,6 +167,53 @@ fn convert_options(args: &Value) -> ConvertOptions {
     }
 }
 
+/// `.http` source text from `source` or `path` (same contract as specs).
+fn http_source(args: &Value) -> Result<String, String> {
+    spec_source(args)
+}
+
+/// Variables from the `vars` JSON object argument.
+fn vars_arg(args: &Value) -> Result<HashMap<String, String>, String> {
+    let mut vars = HashMap::new();
+    if let Some(obj) = args.get("vars") {
+        let obj = obj
+            .as_object()
+            .ok_or_else(|| "vars must be a JSON object".to_string())?;
+        for (key, value) in obj {
+            let value = value
+                .as_str()
+                .ok_or_else(|| format!("vars.{} must be a string", key))?;
+            vars.insert(key.clone(), value.to_string());
+        }
+    }
+    Ok(vars)
+}
+
+/// Parse the `.http` source and merge variables with precedence
+/// env_file < file `@vars` < `vars` argument.
+fn http_context(args: &Value) -> Result<(HttpFile, HashMap<String, String>), String> {
+    let source = http_source(args)?;
+    let file = parse_http(&source).map_err(|e| e.to_string())?;
+
+    let mut env = HashMap::new();
+    if let Some(path) = arg_str(args, "env_file") {
+        let text = std::fs::read_to_string(path)
+            .map_err(|e| format!("cannot read env_file {}: {}", path, e))?;
+        env.extend(parse_http_env(&text));
+    }
+    let mut vars = merge_variables(&env, &file.variables);
+    vars.extend(vars_arg(args)?);
+    Ok((file, vars))
+}
+
+fn selected_requests<'a>(
+    file: &'a HttpFile,
+    args: &Value,
+) -> Result<Vec<&'a api_core::HttpRequest>, String> {
+    let selector = arg_str(args, "request").unwrap_or("");
+    select_http(file, selector).map_err(|e| e.to_string())
+}
+
 fn call_tool(name: &str, args: &Value) -> Value {
     match name {
         "list_formats" => {
@@ -183,6 +275,58 @@ fn call_tool(name: &str, args: &Value) -> Value {
                 .collect();
             tool_result(json!({"files": files, "count": files.len()}))
         }
+        "http_parse" => {
+            match http_source(args).and_then(|src| parse_http(&src).map_err(|e| e.to_string())) {
+                Ok(file) => tool_result(json!(file)),
+                Err(e) => tool_error(&e),
+            }
+        }
+        "http_prepare" => match http_context(args).and_then(|(file, vars)| {
+            selected_requests(&file, args).map(|reqs| {
+                reqs.iter()
+                    .map(|r| prepare_http(r, &vars))
+                    .collect::<Vec<_>>()
+            })
+        }) {
+            Ok(prepared) => tool_result(json!({"requests": prepared})),
+            Err(e) => tool_error(&e),
+        },
+        "http_run" => match http_context(args) {
+            Err(e) => tool_error(&e),
+            Ok((file, vars)) => match selected_requests(&file, args) {
+                Err(e) => tool_error(&e),
+                Ok(reqs) => {
+                    let results: Vec<Value> = reqs
+                        .iter()
+                        .map(|req| {
+                            let prepared = prepare_http(req, &vars);
+                            let mut entry = json!({
+                                "name": req.name,
+                                "method": prepared.method,
+                                "url": prepared.url,
+                                "unresolved_variables": prepared.unresolved_variables,
+                            });
+                            match http_exec::execute(&prepared) {
+                                Ok(resp) => {
+                                    entry["response"] = json!({
+                                        "status": resp.status,
+                                        "reason": resp.reason,
+                                        "headers": resp.headers,
+                                        "body": resp.body,
+                                        "elapsed_ms": resp.elapsed_ms,
+                                    });
+                                }
+                                Err(e) => {
+                                    entry["error"] = json!(e);
+                                }
+                            }
+                            entry
+                        })
+                        .collect();
+                    tool_result(json!({"requests": results}))
+                }
+            },
+        },
         other => tool_error(&format!("unknown tool: {}", other)),
     }
 }

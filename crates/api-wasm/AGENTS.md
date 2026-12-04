@@ -28,9 +28,13 @@ Needs the `wasm32-unknown-unknown` Rust target and `wasm-bindgen` CLI
   so Rust consumers/tests can link it natively.
 - Exported functions: `formats()`, `openapi_info(source)`,
   `convert(source, format, name, base_url)`, `convert_all(source, name,
-base_url)` — all return JSON strings; errors surface as `JsError`.
-- JS callers pass empty strings for `name`/`base_url` to mean "unset" —
-  `optional()` trims and maps `""` → `None`. Keep that contract.
+base_url)`, `http_parse(source)`, `http_prepare(source, vars_json,
+request)` — all return JSON strings; errors surface as `JsError`.
+- JS callers pass empty strings for `name`/`base_url`/`vars_json`/`request`
+  to mean "unset" — `optional()` trims and maps `""` → `None`. Keep that
+  contract. For `http_prepare`, `vars_json` is a JSON object of explicit
+  variables (they override the file's `@vars`); `request` is a name or
+  1-based index, empty/`all` selects every request.
 - Adding a format requires no changes here — `formats()`/`convert()` pick it
   up from `ClientFormat::ALL` automatically.
 

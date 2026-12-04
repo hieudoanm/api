@@ -5,7 +5,8 @@ Thin `api` binary over `api-core` + `api-mcp`. See the root
 
 ## Layout
 
-- `src/main.rs` — clap derive CLI. Subcommands: `convert`, `preview`, `formats`, `mcp`.
+- `src/main.rs` — clap derive CLI. Subcommands: `convert`, `preview`,
+  `formats`, `run`, `mcp`.
 
 ## Commands
 
@@ -28,6 +29,12 @@ cargo llvm-cov -p api-cli   # coverage gate
 - Output layout: files land in `<out>/<format>/…` (`format.as_str()` dir).
 - Diagnostics (`wrote …`) go to stderr; clap owns usage errors (exit 2) and
   help/version; runtime errors exit 1 via anyhow.
+- `run <file.http>` — executes `.http` requests via `api_mcp::http_exec`
+  (ureq). Flags: `-r/--request` name-or-index selector, `-v/--var KEY=VALUE`
+  (repeatable, highest precedence), `--env-file`, `--json`. Variable
+  precedence: env-file < file `@vars` < `--var`. Unresolved `{{vars}}` warn
+  on stderr; transport errors are reported per request and exit 1 after all
+  requests ran. Non-2xx statuses are not errors.
 - `api mcp` runs the stdio MCP server from `api-mcp` — the CLI owns no MCP
   logic itself.
 - Keep it thin: argument parsing + file/stdin I/O only; all conversion lives

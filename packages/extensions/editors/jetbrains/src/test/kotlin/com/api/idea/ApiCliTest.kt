@@ -55,4 +55,43 @@ class ApiCliTest {
         val dir = ApiCli.outputDirFor("petstore.yaml", "api-collections")
         assertTrue(dir.endsWith("api-collections"))
     }
+
+    @Test
+    fun `isHttpFileName accepts http and rest extensions`() {
+        assertTrue(ApiCli.isHttpFileName("requests.http"))
+        assertTrue(ApiCli.isHttpFileName("api.REST"))
+        assertFalse(ApiCli.isHttpFileName("spec.yaml"))
+        assertFalse(ApiCli.isHttpFileName("noext"))
+    }
+
+    @Test
+    fun `requestNames extracts separator names in order`() {
+        val src = """
+            ### Get user
+            GET https://x.test/u/1
+
+            ###
+            POST https://x.test/u
+
+            ### Delete all
+            DELETE https://x.test/u
+        """.trimIndent()
+        assertEquals(listOf("Get user", "", "Delete all"), ApiCli.requestNames(src))
+    }
+
+    @Test
+    fun `httpArgs builds run command with and without selector`() {
+        assertEquals(
+            listOf("run", "/s/req.http"),
+            ApiCli.httpArgs("/s/req.http"),
+        )
+        assertEquals(
+            listOf("run", "/s/req.http", "-r", "Get user"),
+            ApiCli.httpArgs("/s/req.http", "Get user"),
+        )
+        assertEquals(
+            listOf("run", "/s/req.http"),
+            ApiCli.httpArgs("/s/req.http", "  "),
+        )
+    }
 }

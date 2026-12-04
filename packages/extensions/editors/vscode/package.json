@@ -39,13 +39,19 @@
   },
   "main": "./dist/extension.js",
   "activationEvents": [
-    "onCommand:api.convertSpec"
+    "onCommand:api.convertSpec",
+    "onCommand:api.runHttp"
   ],
   "contributes": {
     "commands": [
       {
         "command": "api.convertSpec",
         "title": "Convert OpenAPI Spec",
+        "category": "api"
+      },
+      {
+        "command": "api.runHttp",
+        "title": "Run .http Request",
         "category": "api"
       }
     ],
@@ -55,12 +61,22 @@
           "command": "api.convertSpec",
           "when": "resourceExtname =~ /\\.(yaml|yml|json)$/",
           "group": "navigation"
+        },
+        {
+          "command": "api.runHttp",
+          "when": "resourceExtname =~ /\\.(http|rest)$/",
+          "group": "navigation"
         }
       ],
       "editor/title": [
         {
           "command": "api.convertSpec",
           "when": "resourceExtname =~ /\\.(yaml|yml|json)$/",
+          "group": "navigation"
+        },
+        {
+          "command": "api.runHttp",
+          "when": "resourceExtname =~ /\\.(http|rest)$/",
           "group": "navigation"
         }
       ],
@@ -71,6 +87,16 @@
           "group": "1_modification"
         }
       ]
+    },
+    "configuration": {
+      "title": "api",
+      "properties": {
+        "api.httpVariables": {
+          "type": "object",
+          "default": {},
+          "description": "Variables for {{name}} placeholders in .http files (merged under the file's own @vars)."
+        }
+      }
     }
   },
   "scripts": {

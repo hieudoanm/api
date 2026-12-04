@@ -38,6 +38,8 @@
                     text="Convert OpenAPI Spec" description="Convert an OpenAPI spec into API client collections"/>
             <action id="api.PreviewSpec" class="com.api.idea.actions.PreviewSpecAction"
                     text="Preview OpenAPI Spec" description="Generate browsable HTML API docs from an OpenAPI spec"/>
+            <action id="api.RunHttp" class="com.api.idea.actions.RunHttpAction"
+                    text="Run .http Request" description="Execute requests from a .http file via the api CLI"/>
             <action id="api.ListFormats" class="com.api.idea.actions.ListFormatsAction"
                     text="List api Formats" description="Show the API client formats supported by the api CLI"/>
         </group>

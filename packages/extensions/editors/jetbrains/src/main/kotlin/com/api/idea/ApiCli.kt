@@ -27,9 +27,33 @@ object ApiCli {
     )
 
     private val SPEC_EXTENSIONS = setOf("yaml", "yml", "json")
+    private val HTTP_EXTENSIONS = setOf("http", "rest")
 
     fun isSpecFileName(name: String): Boolean =
         name.substringAfterLast('.', "").lowercase() in SPEC_EXTENSIONS
+
+    fun isHttpFileName(name: String): Boolean =
+        name.substringAfterLast('.', "").lowercase() in HTTP_EXTENSIONS
+
+    /** Request names from `### Name` separator lines, in file order.
+     * Unnamed separators produce "" entries — callers should filter them. */
+    fun requestNames(httpSource: String): List<String> =
+        httpSource.lineSequence()
+            .map { it.trim() }
+            .filter { it.startsWith("###") }
+            .map { it.removePrefix("###").trim() }
+            .toList()
+
+    /** `api run <file> [-r <selector>]` */
+    fun httpArgs(httpPath: String, request: String? = null): List<String> =
+        buildList {
+            add("run")
+            add(httpPath)
+            if (!request.isNullOrBlank()) {
+                add("-r")
+                add(request)
+            }
+        }
 
     /** `api convert <spec> -o <outDir> -f <format>` */
     fun convertArgs(specPath: String, outDir: String, format: String): List<String> =

@@ -20,6 +20,13 @@ Conversion engine for api. See the root [`AGENTS.md`](../../AGENTS.md).
   pages embedding the raw spec via `ApiCollection::spec`): `swagger_ui.rs`,
   `redoc.rs`, `scalar.rs`, `stoplight.rs`, `rapidoc.rs`; shared helpers in
   `util.rs` (`unique_slug`, `auth_for_request`, media-type helpers).
+- `src/http/` — `.http` request-file support (REST Client / JetBrains Http
+  Client grammar): `parser.rs` (`###` separators, request line, headers,
+  body, `@file` vars), `variables.rs` (`{{var}}` substitution with
+  unresolved-name reporting, `parse_env` for KEY=VALUE files, `select` by
+  name/index), `mod.rs` wire types (`HttpFile`, `HttpRequest`,
+  `PreparedRequest`, `HttpError`, `merge_variables`). Transport-agnostic —
+  execution lives in `api-mcp::http_exec` (ureq).
 
 ## Commands
 
@@ -30,8 +37,10 @@ cargo llvm-cov -p api-core --summary-only
 
 ## Conventions
 
-- Pure library: no clap, no stdin/stdout, no file I/O — callers get
-  `Result<Vec<ConversionFile>>` and decide what to do with the bytes.
+- Pure library: no clap, no stdin/stdout, no file I/O, no network — callers
+  get `Result<Vec<ConversionFile>>` / `HttpResult<T>` and decide what to do
+  with the bytes. HTTP execution is deliberately _not_ here; it lives in
+  `api-mcp::http_exec` so `api-core` stays offline-testable.
 - Adding a client format: new `formats/<name>.rs`, register in
   `formats/mod.rs`, add the `ClientFormat` variant + match arm in
   `convert.rs`, extend `parse`/`as_str`/`ALL`/`CLIENTS`/file-name helpers in

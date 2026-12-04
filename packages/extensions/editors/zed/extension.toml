@@ -14,3 +14,7 @@ requires_argument = true
 [slash_commands.api-formats]
 description = "List the API client formats api can convert to"
 requires_argument = false
+
+[slash_commands.api-run]
+description = "Run requests from a .http file: /api-run <file.http> [request-name-or-index]"
+requires_argument = true

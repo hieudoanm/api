@@ -10,8 +10,11 @@
 //   /api <spec.yaml|json> [format|all]  convert and emit files as text
 //   /api-formats                        list supported formats
 
-use api_core::{convert_openapi, convert_openapi_all, ClientFormat, ConvertOptions};
-use zed_extension_api::{self as zed};
+use api_core::{
+    convert_openapi, convert_openapi_all, parse_http, prepare_http, select_http, ClientFormat,
+    ConvertOptions, HttpRequest,
+};
+use zed_extension_api::{self as zed, http_client};
 
 struct ApiExtension;
 
@@ -29,6 +32,7 @@ impl zed::Extension for ApiExtension {
         match command.name.as_str() {
             "api" => convert(&args, worktree),
             "api-formats" => Ok(formats_output()),
+            "api-run" => run_http(&args, worktree),
             other => Err(format!("unknown command: {other}")),
         }
     }
@@ -106,6 +110,102 @@ fn convert(
             file.path, file.content
         ));
     }
+    Ok(zed::SlashCommandOutput {
+        text,
+        sections: vec![],
+    })
+}
+
+fn http_method(method: &str) -> Result<http_client::HttpMethod, String> {
+    match method.to_ascii_uppercase().as_str() {
+        "GET" => Ok(http_client::HttpMethod::Get),
+        "HEAD" => Ok(http_client::HttpMethod::Head),
+        "POST" => Ok(http_client::HttpMethod::Post),
+        "PUT" => Ok(http_client::HttpMethod::Put),
+        "DELETE" => Ok(http_client::HttpMethod::Delete),
+        "OPTIONS" => Ok(http_client::HttpMethod::Options),
+        "PATCH" => Ok(http_client::HttpMethod::Patch),
+        other => Err(format!("unsupported method for Zed http_client: {other}")),
+    }
+}
+
+fn run_http(
+    args: &[String],
+    worktree: Option<&zed::Worktree>,
+) -> zed::Result<zed::SlashCommandOutput> {
+    let rel = args
+        .first()
+        .ok_or("usage: /api-run <file.http> [request-name-or-index]")?;
+    if !rel.to_lowercase().ends_with(".http") && !rel.to_lowercase().ends_with(".rest") {
+        return Err("expected a .http or .rest file path".into());
+    }
+    let worktree = worktree.ok_or("no worktree available")?;
+    let path = format!("{}/{}", worktree.root_path().trim_end_matches('/'), rel);
+    let source = worktree.read_text_file(&path)?;
+
+    let file = parse_http(&source).map_err(|e| e.to_string())?;
+    let selector = args.get(1).map(String::as_str).unwrap_or("");
+    let selected: Vec<&HttpRequest> = select_http(&file, selector).map_err(|e| e.to_string())?;
+
+    // File `@vars` are the only variable source in Zed for now.
+    let vars: std::collections::HashMap<String, String> = file
+        .variables
+        .iter()
+        .map(|(k, v)| (k.clone(), v.clone()))
+        .collect();
+
+    let mut text = String::new();
+    for req in selected {
+        let prepared = prepare_http(req, &vars);
+        let label = req.name.clone().unwrap_or_else(|| prepared.method.clone());
+        text.push_str(&format!(
+            "### {label}\n{} {}\n\n",
+            prepared.method, prepared.url
+        ));
+        if !prepared.unresolved_variables.is_empty() {
+            text.push_str(&format!(
+                "! unresolved variables: {}\n\n",
+                prepared
+                    .unresolved_variables
+                    .iter()
+                    .map(|v| format!("{{{{{v}}}}}"))
+                    .collect::<Vec<_>>()
+                    .join(", ")
+            ));
+        }
+        let method = match http_method(&prepared.method) {
+            Ok(m) => m,
+            Err(e) => {
+                text.push_str(&format!("error: {e}\n\n"));
+                continue;
+            }
+        };
+        let mut builder = http_client::HttpRequest::builder()
+            .method(method)
+            .url(prepared.url.clone())
+            .headers(
+                prepared
+                    .headers
+                    .iter()
+                    .map(|h| (h.name.clone(), h.value.clone())),
+            )
+            .redirect_policy(http_client::RedirectPolicy::FollowLimit(10));
+        if let Some(body) = &prepared.body {
+            builder = builder.body(body.clone().into_bytes());
+        }
+        match builder.build().and_then(|req| req.fetch()) {
+            Ok(resp) => {
+                for (name, value) in &resp.headers {
+                    text.push_str(&format!("{name}: {value}\n"));
+                }
+                text.push('\n');
+                text.push_str(&String::from_utf8_lossy(&resp.body));
+                text.push_str("\n\n");
+            }
+            Err(e) => text.push_str(&format!("error: {e}\n\n")),
+        }
+    }
+
     Ok(zed::SlashCommandOutput {
         text,
         sections: vec![],

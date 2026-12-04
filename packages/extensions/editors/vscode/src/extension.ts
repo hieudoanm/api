@@ -1,18 +1,10 @@
-import * as fs from 'node:fs';
 import * as path from 'node:path';
 import * as vscode from 'vscode';
-import { convert, convert_all, formats, initSync } from '@api/wasm';
+import { convert, convert_all, formats } from '@api/wasm';
+import { registerHttp } from './http';
+import { ensureWasm } from './wasm';
 
 const SPEC_RE = /\.(yaml|yml|json)$/i;
-const wasmPath = path.join(__dirname, 'api_wasm_bg.wasm');
-
-let ready = false;
-const ensureWasm = (): void => {
-  if (!ready) {
-    initSync(fs.readFileSync(wasmPath));
-    ready = true;
-  }
-};
 
 interface ConversionFile {
   format: string;
@@ -102,6 +94,7 @@ const convertSpec = async (spec: vscode.Uri): Promise<void> => {
 };
 
 export function activate(context: vscode.ExtensionContext): void {
+  registerHttp(context);
   context.subscriptions.push(
     vscode.commands.registerCommand(
       'api.convertSpec',

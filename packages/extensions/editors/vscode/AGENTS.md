@@ -1,14 +1,20 @@
 # AGENTS.md — packages/extensions/editors/vscode
 
-VS Code extension: **api: Convert OpenAPI Spec**. Converts OpenAPI 3.x JSON/YAML
-specs to API client collections and HTML docs previews with the same `@api/wasm`
-build used by the CLI, landing converter, and browser tools.
+VS Code extension: **api: Convert OpenAPI Spec** + **api: Run .http Request**.
+Converts OpenAPI 3.x JSON/YAML specs to API client collections and HTML docs
+previews, and executes `.http` request files, with the same `@api/wasm` build
+used by the CLI, landing converter, and browser tools.
 
 ## Layout
 
-- `src/extension.ts` — the whole extension: command registration, spec pick
-  (active editor or open dialog), format quick pick (`formats()` + `all`), wasm
-  convert, write `api-collections/<format>/…` next to the spec
+- `src/extension.ts` — spec conversion command: spec pick (active editor or open
+  dialog), format quick pick (`formats()` + `all`), wasm convert, write
+  `api-collections/<format>/…` next to the spec
+- `src/http.ts` — `.http` runner: file pick (active `.http`/`.rest` editor or
+  dialog), request quick pick via `http_parse`, variable merge via
+  `http_prepare` (settings `api.httpVariables` override file `@vars`), Node
+  `fetch` execution, report to the `api HTTP` output channel
+- `src/wasm.ts` — shared `ensureWasm()` (`initSync` once) used by both
 - `scripts/build.mjs` — esbuild CJS bundle; `vscode` stays external, `@api/wasm`
   is bundled, `api_wasm_bg.wasm` is copied to `dist/`
 - `dist/` — build output (gitignored); `main` points here
@@ -34,8 +40,10 @@ pnpm package      # → build/extension-vscode-api.vsix
   and npm can't resolve `workspace:*`), and the `--out` dir must exist first
   (`mkdir -p build`).
 - `@types/vscode` must not exceed `engines.vscode` or vsce fails.
-- `convert`/`convert_all`/`formats`/`openapi_info` return JSON **strings**;
-  empty `name`/`base_url` args mean "unset".
+- `convert`/`convert_all`/`formats`/`openapi_info`/`http_parse`/`http_prepare`
+  return JSON **strings**; empty `name`/`base_url`/`vars_json`/`request` args
+  mean "unset". For `http_prepare`, `vars_json` is a JSON object of explicit
+  variables (they override the file's `@vars`).
 
 ## Validation
 

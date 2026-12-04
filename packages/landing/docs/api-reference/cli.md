@@ -3,11 +3,49 @@
 ```text
 api convert <spec> [options]
 api preview <spec> [options]
+api run <file.http> [options]
 ```
 
 `convert` emits API client collections; `preview` emits standalone HTML
 documentation pages. Each command only accepts formats from its own group —
-`convert` rejects preview formats and vice versa.
+`convert` rejects preview formats and vice versa. `run` executes requests from a
+`.http` file (the REST Client / JetBrains Http Client format).
+
+## `api run`
+
+Executes every request in a `.http` file — or a single one selected by
+`-r`/`--request` (request name or 1-based index; default: all).
+
+`.http` grammar: `###` starts a named request, `METHOD url` (method optional,
+defaults to `GET`) is the request line, `Key: Value` lines are headers, the
+first blank line starts the body, and `@name = value` lines define file
+variables. `{{name}}` placeholders are resolved in URLs, headers and bodies.
+
+Variable precedence (lowest to highest): `--env-file` KEY=VALUE pairs → file
+`@vars` → `-v`/`--var KEY=VALUE`.
+
+| Flag                | Description                                           |
+| ------------------- | ----------------------------------------------------- |
+| `-r`, `--request`   | Request name or 1-based index (default: all requests) |
+| `-v`, `--var`       | Extra variable `KEY=VALUE` (repeatable)               |
+| `--env-file <path>` | Load variables from a KEY=VALUE file                  |
+| `--json`            | Emit machine-readable JSON instead of text            |
+
+Unresolved `{{variables}}` are left literal and reported as warnings on stderr.
+Non-2xx responses are printed like any other response; transport failures (DNS,
+TLS, timeout) are reported per request and make the command exit `1` after all
+requests have run.
+
+```sh
+# Run every request in a file
+api run ./requests.http
+
+# Run one request, overriding a variable
+api run ./requests.http -r "Create user" -v host=staging.api.dev
+
+# Load shared secrets from an env file, JSON output for scripting
+api run ./requests.http --env-file .env --json
+```
 
 ## Arguments
 
@@ -38,7 +76,7 @@ documentation pages. Each command only accepts formats from its own group —
 | Code | Meaning                                            |
 | ---- | -------------------------------------------------- |
 | `0`  | Conversion succeeded                               |
-| `1`  | Spec could not be parsed or converted (see stderr) |
+| `1`  | Spec/file could not be parsed, or a request failed |
 | `2`  | CLI usage error                                    |
 
 ## Examples

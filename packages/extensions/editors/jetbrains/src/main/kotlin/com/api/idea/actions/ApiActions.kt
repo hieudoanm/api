@@ -142,6 +142,79 @@ class PreviewSpecAction : ApiSpecAction(
         ApiCli.previewArgs(specPath, outDir, format)
 }
 
+/** The .http/.rest file backing the current editor, if any. */
+private fun currentHttpFile(e: AnActionEvent): VirtualFile? {
+    val file = e.getData(CommonDataKeys.PSI_FILE)?.virtualFile
+        ?: e.getData(CommonDataKeys.VIRTUAL_FILE)
+        ?: return null
+    return file.takeIf { it.isInLocalFileSystem && ApiCli.isHttpFileName(it.name) }
+}
+
+/** Current .http file, or a file-chooser prompt when invoked without context. */
+private fun pickHttp(project: Project, e: AnActionEvent): VirtualFile? {
+    currentHttpFile(e)?.let { return it }
+    val descriptor = FileChooserDescriptorFactory
+        .createSingleFileDescriptor()
+        .withFileFilter { file -> ApiCli.isHttpFileName(file.name) }
+        .withTitle("Select a .http request file")
+    return FileChooserFactory.getInstance()
+        .createFileChooser(descriptor, project, null)
+        .choose(project)
+        .firstOrNull()
+}
+
+/** Runs `api run` on a .http file — current editor or file picker. */
+class RunHttpAction : AnAction(
+    "Run .http Request",
+    "Execute requests from a .http file via the api CLI",
+    null,
+) {
+    override fun update(e: AnActionEvent) {
+        e.presentation.isEnabledAndVisible = e.project != null
+    }
+
+    override fun actionPerformed(e: AnActionEvent) {
+        val project = e.project ?: return
+        val file = pickHttp(project, e) ?: return
+        val source = try {
+            String(file.contentsToByteArray(), Charsets.UTF_8)
+        } catch (ex: Exception) {
+            notifyError(project, "Cannot read ${file.name}: ${ex.message}")
+            return
+        }
+        val names = ApiCli.requestNames(source).filter { it.isNotBlank() }
+        val request = when {
+            names.isEmpty() -> null
+            names.size == 1 -> names[0]
+            else -> {
+                val options = arrayOf("(all requests)") + names.toTypedArray()
+                val choice = com.intellij.openapi.ui.Messages.showDialog(
+                    project,
+                    "Select the request to run",
+                    "api run",
+                    options,
+                    0,
+                    com.intellij.openapi.ui.Messages.getQuestionIcon(),
+                )
+                if (choice < 0) return
+                options[choice].takeIf { it != "(all requests)" }
+            }
+        }
+        runHttpFile(project, file.path, request)
+    }
+
+    private fun runHttpFile(project: Project, path: String, request: String?) {
+        runCli(project, ApiCli.httpArgs(path, request)) { output ->
+            val shown = output.take(8000)
+            com.intellij.openapi.ui.Messages.showInfoMessage(
+                project,
+                shown + if (output.length > shown.length) "\n\n… (truncated)" else "",
+                "api run",
+            )
+        }
+    }
+}
+
 /** Lists the client formats supported by the installed `api` CLI. */
 class ListFormatsAction : AnAction(
     "List api Formats",
