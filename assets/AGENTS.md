@@ -46,3 +46,9 @@ assets/sync-assets.sh    # after editing branding SVGs
 
 - Re-run both scripts after SVG edits and confirm the generated PNGs/GIF
   targets are refreshed before committing.
+
+## Brand mark
+
+- The logo/favicon glyph must come from a **`react-icons/pi` (Phosphor) icon
+  SVG** — the same icon set the landing page uses — not a hand-drawn path.
+  Keep the existing background/stroke styling when swapping glyphs.
