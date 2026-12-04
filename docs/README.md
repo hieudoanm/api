@@ -9,21 +9,21 @@ Delivery roadmap
 
 ## Normative documents
 
-| #   | Document                                                 | Governs                                                      |
-| --- | -------------------------------------------------------- | ------------------------------------------------------------ |
-| 00  | [`00-overview.md`](00-overview.md)                       | Product vision and scope                                     |
-| 01  | [`01-requirements.md`](01-requirements.md)               | Functional/non-functional requirements                       |
-| 02  | [`02-features.md`](02-features.md)                       | User-visible behaviour                                       |
-| 03  | [`03-user-stories.md`](03-user-stories.md)               | User goals and acceptance scenarios                          |
-| 04  | [`04-architecture.md`](04-architecture.md)               | Module boundaries, conversion pipeline, crate graph          |
-| 05  | [`05-data-model.md`](05-data-model.md)                   | Intermediate collection model, format schemas                |
-| 06  | [`06-api-specification.md`](06-api-specification.md)     | CLI contract: commands, flags, exit codes, errors            |
-| 07  | [`07-ui-ux-design.md`](07-ui-ux-design.md)               | Landing site, web apps, editor extension UX                  |
-| 08  | [`08-tech-stack.md`](08-tech-stack.md)                   | Allowed technologies and dependency policy                   |
-| 09  | [`09-testing-strategy.md`](09-testing-strategy.md)       | Test layers, fixtures, acceptance criteria                   |
-| 10  | [`10-implementation-plan.md`](10-implementation-plan.md) | Phased delivery plan                                         |
-| 11  | [`11-deployment.md`](11-deployment.md)                   | CI, releases, GitHub Pages, installers                       |
-| 12  | [`12-operations.md`](12-operations.md)                   | Operations: monitoring, security, rollback, recovery         |
+| #   | Document                                                 | Governs                                              |
+| --- | -------------------------------------------------------- | ---------------------------------------------------- |
+| 00  | [`00-overview.md`](00-overview.md)                       | Product vision and scope                             |
+| 01  | [`01-requirements.md`](01-requirements.md)               | Functional/non-functional requirements               |
+| 02  | [`02-features.md`](02-features.md)                       | User-visible behaviour                               |
+| 03  | [`03-user-stories.md`](03-user-stories.md)               | User goals and acceptance scenarios                  |
+| 04  | [`04-architecture.md`](04-architecture.md)               | Module boundaries, conversion pipeline, crate graph  |
+| 05  | [`05-data-model.md`](05-data-model.md)                   | Intermediate collection model, format schemas        |
+| 06  | [`06-api-specification.md`](06-api-specification.md)     | CLI contract: commands, flags, exit codes, errors    |
+| 07  | [`07-ui-ux-design.md`](07-ui-ux-design.md)               | Landing site, web apps, editor extension UX          |
+| 08  | [`08-tech-stack.md`](08-tech-stack.md)                   | Allowed technologies and dependency policy           |
+| 09  | [`09-testing-strategy.md`](09-testing-strategy.md)       | Test layers, fixtures, acceptance criteria           |
+| 10  | [`10-implementation-plan.md`](10-implementation-plan.md) | Phased delivery plan                                 |
+| 11  | [`11-deployment.md`](11-deployment.md)                   | CI, releases, GitHub Pages, installers               |
+| 12  | [`12-operations.md`](12-operations.md)                   | Operations: monitoring, security, rollback, recovery |
 
 ---
 
@@ -37,11 +37,11 @@ a CLI, an MCP server, editor extensions, and no-install browser apps.
 
 ## 2. Target users
 
-| Persona         | Primary need                                  | Desired outcome                              |
-| --------------- | --------------------------------------------- | -------------------------------------------- |
-| API developer   | Test an API without hand-building collections | One command → importable collection          |
-| Tech writer     | Publish browsable API docs                    | Standalone HTML doc site from a spec         |
-| LLM/agent user  | Convert specs programmatically                | MCP tools / WASM in-editor conversion        |
+| Persona        | Primary need                                  | Desired outcome                       |
+| -------------- | --------------------------------------------- | ------------------------------------- |
+| API developer  | Test an API without hand-building collections | One command → importable collection   |
+| Tech writer    | Publish browsable API docs                    | Standalone HTML doc site from a spec  |
+| LLM/agent user | Convert specs programmatically                | MCP tools / WASM in-editor conversion |
 
 ## 3. Scope and priorities
 
@@ -75,7 +75,7 @@ See [`01-requirements.md`](01-requirements.md).
 
 ## 7. Technical architecture
 
-See [`04-architecture.md`](04-architecture.md) and [`architecture.md`](architecture.md).
+See [`04-architecture.md`](04-architecture.md) .
 
 ## 8. Current implementation status
 
