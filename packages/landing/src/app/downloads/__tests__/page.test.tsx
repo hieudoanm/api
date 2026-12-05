@@ -27,6 +27,15 @@ describe('downloads page', () => {
     expect(html).not.toContain('Browser Extensions</h2>');
   });
 
+  it('groups CLI downloads under platform dropdowns', () => {
+    expect(html).toContain('>macOS<');
+    expect(html).toContain('>Linux<');
+    expect(html).toContain('>Windows<');
+    expect(html).toContain('Apple Silicon');
+    expect(html).toContain('Intel');
+    expect((html.match(/<details/g) ?? []).length).toBe(3);
+  });
+
   it('links every release asset', () => {
     expect(html).toContain(`${RELEASES}/extension-jetbrains-api.zip`);
     expect(html).toContain(`${RELEASES}/cli-api-aarch64-apple-darwin`);
