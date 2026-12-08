@@ -68,6 +68,8 @@ install_cli() {
     macos/arm64)   asset=cli-api-aarch64-apple-darwin ;;
     macos/x86_64)  asset=cli-api-x86_64-apple-darwin ;;
     linux/x86_64)  asset=cli-api-x86_64-unknown-linux-gnu ;;
+    linux/arm64|linux/aarch64) asset=cli-api-aarch64-unknown-linux-gnu ;;
+    windows/arm64|windows/aarch64) asset=cli-api-aarch64-pc-windows-msvc.exe ;;
     windows/*)     asset=cli-api-x86_64-pc-windows-msvc.exe ;;
     *)             die "No release asset for $OS/$ARCH; build from source with scripts/install-local.sh" ;;
   esac

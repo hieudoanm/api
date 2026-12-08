@@ -10,14 +10,17 @@ cloud, no accounts.
 
 ### Download
 
-| Platform            | Asset                                |
-| ------------------- | ------------------------------------ |
-| Linux x86_64        | `cli-api-x86_64-unknown-linux-gnu`   |
-| macOS Apple Silicon | `cli-api-aarch64-apple-darwin`       |
-| Windows x86_64      | `cli-api-x86_64-pc-windows-msvc.exe` |
-| VS Code extension   | `extension-vscode-api.vsix`          |
-| Zed extension       | `extension-zed-api.tar.gz`           |
-| JetBrains plugin    | `extension-jetbrains-api.zip`        |
+| Platform            | Asset                                 |
+| ------------------- | ------------------------------------- |
+| Linux x86_64        | `cli-api-x86_64-unknown-linux-gnu`    |
+| Linux ARM64         | `cli-api-aarch64-unknown-linux-gnu`   |
+| macOS Apple Silicon | `cli-api-aarch64-apple-darwin`        |
+| macOS Intel         | `cli-api-x86_64-apple-darwin`         |
+| Windows x86_64      | `cli-api-x86_64-pc-windows-msvc.exe`  |
+| Windows ARM64       | `cli-api-aarch64-pc-windows-msvc.exe` |
+| VS Code extension   | `extension-vscode-api.vsix`           |
+| Zed extension       | `extension-zed-api.tar.gz`            |
+| JetBrains plugin    | `extension-jetbrains-api.zip`         |
 
 Or install from source:
 

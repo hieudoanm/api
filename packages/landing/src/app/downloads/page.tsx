@@ -45,6 +45,7 @@ const CLI: DownloadCell[] = [
     desc: 'x86_64 GNU/Linux distributions.',
     assets: [
       { label: 'x86_64', href: `${RELEASES}/cli-api-x86_64-unknown-linux-gnu` },
+      { label: 'ARM64', href: `${RELEASES}/cli-api-aarch64-unknown-linux-gnu` },
     ],
   },
   {
@@ -53,6 +54,10 @@ const CLI: DownloadCell[] = [
     desc: 'Windows 10/11, x86_64.',
     assets: [
       { label: '.exe', href: `${RELEASES}/cli-api-x86_64-pc-windows-msvc.exe` },
+      {
+        label: 'ARM64 (.exe)',
+        href: `${RELEASES}/cli-api-aarch64-pc-windows-msvc.exe`,
+      },
     ],
   },
 ];
