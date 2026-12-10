@@ -18,7 +18,7 @@ describe('downloads page', () => {
 
   it('renders the expected sections', () => {
     expect(html).toContain('CLI</h2>');
-    expect(html).toContain('Editor Extensions</h2>');
+    expect(html).toContain('Editors Extensions</h2>');
   });
 
   it('hides sections that have no assets', () => {
