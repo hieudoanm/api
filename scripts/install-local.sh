@@ -112,6 +112,7 @@ install_cli() {
 install_vscode() {
   command -v pnpm >/dev/null 2>&1 || die "pnpm not found; install pnpm 12+"
   log "Building VS Code extension (wasm + vsix)"
+  rm -rf "$VSCODE_DIR/dist" "$VSCODE_DIR/build"
   (cd "$VSCODE_DIR" && pnpm build:wasm && pnpm package)
   local vsix="$VSCODE_DIR/build/extension-vscode-api.vsix"
   [ -f "$vsix" ] || die "Expected $vsix after pnpm package"
@@ -150,6 +151,7 @@ install_zed() {
   rustup target list --installed | grep -q wasm32-wasip2 \
     || die "wasm32-wasip2 target missing; run: rustup target add wasm32-wasip2"
   log "Building Zed extension (wasm32-wasip2)"
+  rm -rf "$ZED_DIR/target"
   (cd "$ZED_DIR" && make build)
   [ -f "$ZED_DIR/extension.toml" ] || die "Expected $ZED_DIR/extension.toml"
   cat <<EOF
@@ -167,6 +169,7 @@ EOF
 install_jetbrains() {
   command -v java >/dev/null 2>&1 || die "java not found; install JDK 21+"
   log "Building JetBrains plugin (./gradlew buildPlugin)"
+  rm -rf "$JETBRAINS_DIR/build"
   (cd "$JETBRAINS_DIR" && ./gradlew buildPlugin --console=plain)
   local zip
   zip="$(find "$JETBRAINS_DIR/build/distributions" -name '*.zip' | head -1)"
