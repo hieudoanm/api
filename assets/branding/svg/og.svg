@@ -1,42 +1,39 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640">
   <defs>
     <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
-      <path d="M32 0H0V32" fill="none" stroke="#E6E8ED" stroke-opacity=".045"/>
+      <path d="M32 0H0V32" fill="none" stroke="#0A0A0A" stroke-opacity=".045"/>
     </pattern>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#1B1E26"/>
-      <stop offset="1" stop-color="#14161B"/>
-    </linearGradient>
+    <!-- monochrome bg -->
   </defs>
 
-  <rect width="1280" height="640" fill="url(#bg)"/>
+  <rect width="1280" height="640" fill="#FAFAFA"/>
   <rect width="1280" height="640" fill="url(#grid)"/>
 
   <!-- Header -->
-  <g font-family="Arial, Helvetica, sans-serif" fill="#E6E8ED">
+  <g font-family="Arial, Helvetica, sans-serif" fill="#0A0A0A">
     <text x="76" y="75" font-size="17" font-weight="700" letter-spacing="3">API</text>
-    <text x="1204" y="75" text-anchor="end" font-size="12" letter-spacing="2" fill="#7D8492">HIEUDOANM.GITHUB.IO</text>
+    <text x="1204" y="75" text-anchor="end" font-size="12" letter-spacing="2" fill="#737373">HIEUDOANM.GITHUB.IO</text>
   </g>
-  <path d="M76 100H1204" stroke="#E6E8ED" stroke-opacity=".18"/>
+  <path d="M76 100H1204" stroke="#0A0A0A" stroke-opacity=".18"/>
 
   <!-- Logo -->
   <g transform="translate(75 105) scale(0.95)">
-<g transform="translate(84.00 84.00) scale(0.4922)" fill="#E6E8ED">
+<g transform="translate(84.00 84.00) scale(0.4922)" fill="#0A0A0A">
     <path d="M128 64c0-35.3 28.7-64 64-64L352 0l0 128c0 17.7 14.3 32 32 32l128 0 0 288c0 35.3-28.7 64-64 64l-256 0c-35.3 0-64-28.7-64-64l0-112 174.1 0-39 39c-9.4 9.4-9.4 24.6 0 33.9s24.6 9.4 33.9 0l80-80c9.4-9.4 9.4-24.6 0-33.9l-80-80c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9l39 39L128 288l0-224zm0 224l0 48L24 336c-13.3 0-24-10.7-24-24s10.7-24 24-24l104 0zM512 128l-128 0L384 0 512 128z"/>
   </g>
   </g>
 
   <!-- Main -->
-  <g font-family="Arial, Helvetica, sans-serif" fill="#E6E8ED">
-    <text x="490" y="190" font-size="16" letter-spacing="3" fill="#7D8492">OPENAPI TOOLKIT</text>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#0A0A0A">
+    <text x="490" y="190" font-size="16" letter-spacing="3" fill="#737373">OPENAPI TOOLKIT</text>
     <text x="484" y="280" font-size="76" font-weight="700" letter-spacing="-4">api</text>
-    <text x="490" y="350" font-size="23" fill="#B0B5C0">OpenAPI → ready-to-import API client</text>
-    <text x="490" y="386" font-size="23" fill="#B0B5C0">collections.</text>
+    <text x="490" y="350" font-size="23" fill="#555555">OpenAPI → ready-to-import API client</text>
+    <text x="490" y="386" font-size="23" fill="#555555">collections.</text>
   </g>
 
   <!-- Footer -->
-  <path d="M76 570H1204" stroke="#E6E8ED" stroke-opacity=".18"/>
-  <g font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#7D8492" letter-spacing="1.5">
+  <path d="M76 570H1204" stroke="#0A0A0A" stroke-opacity=".18"/>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#737373" letter-spacing="1.5">
     <text x="76" y="598">rust · openapi · 10 client formats</text>
     <text x="1204" y="598" text-anchor="end">HIEUDOANM.GITHUB.IO/API/</text>
   </g>
