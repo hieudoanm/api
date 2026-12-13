@@ -23,7 +23,7 @@ to GitHub Pages at `https://hieudoanm.github.io/api` (project site —
   file under `docs/` as a static page at `/api/docs/<path>/`
 - `src/app/globals.css` — `@import 'tailwindcss'` + official plugins only:
   `@tailwindcss/typography` for docs prose and DaisyUI with a custom `api` theme
-  (indigo `primary`, see Styling below)
+  (monochrome `primary`, see Styling below)
 - `src/lib/docs.ts` — Markdown → HTML pipeline (`marked`), relative-link
   rewriting to `/api/docs/*`, GitHub-style heading ids
 - `docs/` — documentation source
@@ -62,8 +62,10 @@ pnpm --filter @api/wasm run build:wasm
   external links (`target="_blank" rel="noreferrer"`).
 - **DaisyUI + Tailwind v4** — `globals.css` has only `@import 'tailwindcss'`
   plus official plugins; the `api-light`/`api-dark` themes (set via `data-theme`
-  on `<html>`) maps `primary` to blue (`#2563eb`). Use DaisyUI components
-  (`btn`, `badge`, `card`) and theme tokens (`bg-base-100`, `text-base-content`,
+  on `<html>`) are monochrome (white-ish/black-ish greys, shared with obrian;
+  red reserved for `error` only, buttons fully rounded and flat via
+  `--radius-selector: 9999px` + `--depth: 0`). Use DaisyUI components (`btn`,
+  `badge`, `card`) and theme tokens (`bg-base-100`, `text-base-content`,
   `text-primary`, `bg-primary/10`) — no custom CSS.
 - **Docs are Markdown**, rendered at build time — no MDX, no client JS. Links
   between docs use relative `.md` paths; `src/lib/docs.ts` rewrites them. Links
