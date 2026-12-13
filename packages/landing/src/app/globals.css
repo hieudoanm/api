@@ -3,15 +3,15 @@
 
 @plugin 'daisyui' {
   themes:
-    api-dark --default,
-    api-light;
+    api-light --default,
+    api-dark;
 }
 
 /* Monochrome (ollama.com-style, shared with obrian): white-ish/black-ish
    greys only — red is reserved for error. Success/warning/info are grey. */
 @plugin 'daisyui/theme' {
   name: 'api-light';
-  default: false;
+  default: true;
   prefersdark: false;
   color-scheme: 'light';
   --color-base-100: oklch(1 0 0);
@@ -46,7 +46,7 @@
 
 @plugin 'daisyui/theme' {
   name: 'api-dark';
-  default: true;
+  default: false;
   prefersdark: true;
   color-scheme: 'dark';
   --color-base-100: oklch(0.14 0 0);
