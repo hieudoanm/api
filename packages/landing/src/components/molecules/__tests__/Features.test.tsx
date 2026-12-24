@@ -11,9 +11,13 @@ const features = [
 describe('Features', () => {
   it('renders the heading, description and feature cards', () => {
     render(
-      <Features title="Why api" description="Because." features={features} />
+      <Features
+        title="Why open.api"
+        description="Because."
+        features={features}
+      />
     );
-    expect(screen.getByText('Why api')).toBeInTheDocument();
+    expect(screen.getByText('Why open.api')).toBeInTheDocument();
     expect(screen.getByText('Because.')).toBeInTheDocument();
     expect(screen.getByText('Fast')).toBeInTheDocument();
     expect(screen.getByText('Written in Rust.')).toBeInTheDocument();

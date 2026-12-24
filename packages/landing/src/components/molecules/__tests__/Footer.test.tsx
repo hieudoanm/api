@@ -6,22 +6,22 @@ describe('Footer', () => {
   it('renders name, tagline, year and links', () => {
     render(
       <Footer
-        name="api"
+        name="open.api"
         tagline="OpenAPI to collections"
-        githubUrl="https://github.com/hieudoanm/api"
+        githubUrl="https://github.com/hieudoanm/open.api"
       />
     );
     expect(
-      screen.getByText(`© ${new Date().getFullYear()} api`)
+      screen.getByText(`© ${new Date().getFullYear()} open.api`)
     ).toBeInTheDocument();
     expect(screen.getByText('OpenAPI to collections')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /GitHub/ })).toHaveAttribute(
       'href',
-      'https://github.com/hieudoanm/api'
+      'https://github.com/hieudoanm/open.api'
     );
     expect(screen.getByRole('link', { name: 'README' })).toHaveAttribute(
       'href',
-      'https://github.com/hieudoanm/api#readme'
+      'https://github.com/hieudoanm/open.api#readme'
     );
   });
 });

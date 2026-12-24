@@ -1,0 +1,10 @@
+[package]
+name = "open-api-mcp"
+description = "MCP server exposing OpenAPI-to-collection conversion as tools over stdio"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+open-api-core = { path = "../open-api-core" }
+serde_json.workspace = true
+ureq.workspace = true

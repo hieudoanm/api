@@ -3,14 +3,14 @@
 
 @plugin 'daisyui' {
   themes:
-    api-light --default,
-    api-dark;
+    open-api-light --default,
+    open-api-dark;
 }
 
 /* Monochrome (ollama.com-style, shared with obrian): white-ish/black-ish
    greys only — red is reserved for error. Success/warning/info are grey. */
 @plugin 'daisyui/theme' {
-  name: 'api-light';
+  name: 'open-api-light';
   default: true;
   prefersdark: false;
   color-scheme: 'light';
@@ -45,7 +45,7 @@
 }
 
 @plugin 'daisyui/theme' {
-  name: 'api-dark';
+  name: 'open-api-dark';
   default: false;
   prefersdark: true;
   color-scheme: 'dark';
@@ -80,8 +80,8 @@
 }
 
 /* theme toggle icons: moon shows in light mode, sun in dark mode */
-[data-theme='api-dark'] .theme-icon-moon,
-[data-theme='api-light'] .theme-icon-sun {
+[data-theme='open-api-dark'] .theme-icon-moon,
+[data-theme='open-api-light'] .theme-icon-sun {
   display: none;
 }
 

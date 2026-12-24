@@ -6,7 +6,7 @@ plugins {
     id("org.jetbrains.kotlinx.kover") version "0.9.11"
 }
 
-group = "io.github.hieudoanm.api.idea"
+group = "io.github.hieudoanm.openapi.idea"
 version = "0.0.1"
 
 repositories {
@@ -41,8 +41,8 @@ kover {
         filters {
             excludes {
                 classes(
-                    "com.api.idea.ApiSettings*",
-                    "com.api.idea.actions.*",
+                    "com.openapi.idea.OpenApiSettings*",
+                    "com.openapi.idea.actions.*",
                 )
             }
         }
@@ -57,15 +57,15 @@ kover {
 
 intellijPlatform {
     pluginConfiguration {
-        id = "io.github.hieudoanm.api.idea"
-        name = "api — OpenAPI Converter"
+        id = "io.github.hieudoanm.openapi.idea"
+        name = "open.api — OpenAPI Converter"
         version = "0.0.1"
         description = """
             Convert OpenAPI 3.x JSON/YAML specs into API client collections
             (Postman, Bruno, Insomnia, Hoppscotch, REST Client, Thunder Client,
             Yaak, Hurl, Kreya, curl) and HTML documentation previews
             (Swagger UI, ReDoc, Scalar, Stoplight Elements, RapiDoc) via the
-            `api` CLI.
+            `open-api` CLI.
         """.trimIndent()
         vendor {
             name = "hieudoanm"

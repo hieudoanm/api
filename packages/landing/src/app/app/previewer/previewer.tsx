@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { ChangeEvent, DragEvent, FC } from 'react';
-import { convert, convert_all, openapi_info } from '@api/wasm';
+import { convert, convert_all, openapi_info } from '@open-api/wasm';
 import { log } from '@/lib/log';
 import {
   PiCheck,

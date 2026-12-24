@@ -1,6 +1,6 @@
 # assets
 
-Branding, demo media, and generated images for the `api` repo.
+Branding, demo media, and generated images for the `open-api` repo.
 Everything here is source material — the PNGs/GIFs are generated, never
 hand-edited.
 

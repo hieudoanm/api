@@ -1,6 +1,6 @@
 'use client';
 
-import { convert, convert_all, openapi_info } from '@api/wasm';
+import { convert, convert_all, openapi_info } from '@open-api/wasm';
 import { strToU8, zipSync } from 'fflate';
 import type { ChangeEvent, DragEvent, FC } from 'react';
 import { useEffect, useMemo, useRef, useState } from 'react';
@@ -233,7 +233,7 @@ const ConverterApp: FC = () => {
     const archive = zipSync(zipped, { level: 6 });
     downloadBlob(
       new Blob([archive], { type: 'application/zip' }),
-      `${slugify(collectionName)}-api-clients.zip`
+      `${slugify(collectionName)}-open-api-clients.zip`
     );
   };
 
@@ -270,8 +270,8 @@ const ConverterApp: FC = () => {
           Convert OpenAPI in the browser.
         </h1>
         <p className="text-base-content/60 mt-3 max-w-2xl text-lg">
-          The same <code>api-core</code> Rust engine that powers the CLI runs
-          here as WebAssembly. Paste a spec or drop a file — nothing is
+          The same <code>open-api-core</code> Rust engine that powers the CLI
+          runs here as WebAssembly. Paste a spec or drop a file — nothing is
           uploaded.
         </p>
       </div>

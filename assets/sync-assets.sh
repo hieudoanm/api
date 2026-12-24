@@ -7,7 +7,7 @@
 #
 # Requires rsvg-convert (librsvg); ImageMagick (magick) for favicon.ico.
 # favicon.ico is built via an intermediate PNG because magick's internal SVG
-# renderer cannot handle <text> elements (the API wordmark logo).
+# renderer cannot handle <text> elements (the open.api wordmark logo).
 # No-op when the repo has no packages/landing/public directory.
 
 set -euo pipefail
@@ -40,7 +40,7 @@ if [ -f "$BRANDING_SVG/og.svg" ]; then
 fi
 
 if command -v magick >/dev/null 2>&1 && [ -f "$PUBLIC_DIR/logo.svg" ]; then
-  TMP_PNG="$(mktemp -t api-logo).png"
+  TMP_PNG="$(mktemp -t open-api-logo).png"
   trap 'rm -f "$TMP_PNG"' EXIT
   rsvg-convert -w 256 -h 256 -o "$TMP_PNG" "$PUBLIC_DIR/logo.svg"
   magick "$TMP_PNG" \

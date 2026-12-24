@@ -1,7 +1,7 @@
 # 07 — UI/UX Design
 
 - **Landing site** (`packages/landing`, Next.js static export at
-  `/api`): marketing pages plus `/app/converter` and `/app/previewer` —
+  `/open.api`): marketing pages plus `/app/converter` and `/app/previewer` —
   no-install web apps that run the WASM build entirely client-side.
 - **Web apps:** file picker or paste-spec input → format selector →
   generated output preview/download. All conversion happens in the browser;

@@ -1,7 +1,7 @@
 /* TEAM */
-Project: api — OpenAPI to API client collections
-Site: https://hieudoanm.github.io/api/
-Source: https://github.com/hieudoanm/api
+Project: open.api — OpenAPI to API client collections
+Site: https://hieudoanm.github.io/open.api/
+Source: https://github.com/hieudoanm/open.api
 
 /* SITE */
 Last update: 2026/11/19
@@ -11,4 +11,4 @@ Doctype: HTML5
 /* NOTE */
 This site is a static export of a Next.js app. Source lives in packages/landing.
 
-Sitemap: https://hieudoanm.github.io/api/sitemap.xml
+Sitemap: https://hieudoanm.github.io/open.api/sitemap.xml

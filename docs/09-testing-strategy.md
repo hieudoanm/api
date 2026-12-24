@@ -9,6 +9,6 @@
 - **WASM:** exercised through the landing web apps; typecheck + vitest
   cover the JS boundary.
 - **Editor extensions:** manual/CI lint per package; conversion correctness
-  is inherited from `api-core` tests.
+  is inherited from `open-api-core` tests.
 - **Acceptance:** a new client format is done when it round-trips a real
   spec and its emitted artifact imports into the target client.

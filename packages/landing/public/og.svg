@@ -11,7 +11,7 @@
 
   <!-- Header -->
   <g font-family="Arial, Helvetica, sans-serif" fill="#0A0A0A">
-    <text x="76" y="75" font-size="17" font-weight="700" letter-spacing="3">API</text>
+    <text x="76" y="75" font-size="17" font-weight="700" letter-spacing="3">OPEN.API</text>
     <text x="1204" y="75" text-anchor="end" font-size="12" letter-spacing="2" fill="#737373">HIEUDOANM.GITHUB.IO</text>
   </g>
   <path d="M76 100H1204" stroke="#0A0A0A" stroke-opacity=".18"/>
@@ -26,7 +26,7 @@
   <!-- Main -->
   <g font-family="Arial, Helvetica, sans-serif" fill="#0A0A0A">
     <text x="490" y="190" font-size="16" letter-spacing="3" fill="#737373">OPENAPI TOOLKIT</text>
-    <text x="484" y="280" font-size="76" font-weight="700" letter-spacing="-4">api</text>
+    <text x="484" y="280" font-size="76" font-weight="700" letter-spacing="-4">open.api</text>
     <text x="490" y="350" font-size="23" fill="#555555">OpenAPI → ready-to-import API client</text>
     <text x="490" y="386" font-size="23" fill="#555555">collections.</text>
   </g>
@@ -35,6 +35,6 @@
   <path d="M76 570H1204" stroke="#0A0A0A" stroke-opacity=".18"/>
   <g font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#737373" letter-spacing="1.5">
     <text x="76" y="598">rust · openapi · 10 client formats</text>
-    <text x="1204" y="598" text-anchor="end">HIEUDOANM.GITHUB.IO/API/</text>
+    <text x="1204" y="598" text-anchor="end">HIEUDOANM.GITHUB.IO/OPEN.API/</text>
   </g>
 </svg>

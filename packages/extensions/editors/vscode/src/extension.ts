@@ -1,6 +1,6 @@
 import * as path from 'node:path';
 import * as vscode from 'vscode';
-import { convert, convert_all, formats } from '@api/wasm';
+import { convert, convert_all, formats } from '@open-api/wasm';
 import { registerHttp } from './http';
 import { ensureWasm } from './wasm';
 
@@ -56,7 +56,7 @@ const writeFiles = async (
   for (const file of files) {
     const target = path.join(
       specDir,
-      'api-collections',
+      'open-api-collections',
       file.format,
       file.path
     );
@@ -89,7 +89,7 @@ const convertSpec = async (spec: vscode.Uri): Promise<void> => {
   const count = await writeFiles(path.dirname(spec.fsPath), files);
 
   vscode.window.showInformationMessage(
-    `api: wrote ${count} file(s) to api-collections/ next to ${path.basename(spec.fsPath)}`
+    `open.api: wrote ${count} file(s) to open-api-collections/ next to ${path.basename(spec.fsPath)}`
   );
 };
 
@@ -97,7 +97,7 @@ export function activate(context: vscode.ExtensionContext): void {
   registerHttp(context);
   context.subscriptions.push(
     vscode.commands.registerCommand(
-      'api.convertSpec',
+      'openApi.convertSpec',
       async (arg?: vscode.Uri) => {
         try {
           // Menu invocations pass the clicked resource; the palette passes
@@ -107,7 +107,7 @@ export function activate(context: vscode.ExtensionContext): void {
           await convertSpec(spec);
         } catch (err) {
           vscode.window.showErrorMessage(
-            `api: conversion failed — ${err instanceof Error ? err.message : String(err)}`
+            `open.api: conversion failed — ${err instanceof Error ? err.message : String(err)}`
           );
         }
       }

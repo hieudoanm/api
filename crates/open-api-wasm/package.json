@@ -1,0 +1,35 @@
+{
+  "name": "@open-api/wasm",
+  "version": "0.0.1",
+  "description": "open.api - WebAssembly bindings for open-api-core",
+  "types": "./pkg/open_api_wasm.d.ts",
+  "main": "./pkg/open_api_wasm.js",
+  "exports": {
+    ".": {
+      "types": "./pkg/open_api_wasm.d.ts",
+      "import": "./pkg/open_api_wasm.js"
+    }
+  },
+  "keywords": [
+    "open-api",
+    "openapi",
+    "wasm"
+  ],
+  "author": {
+    "name": "hieudoanm",
+    "email": "hieu.doan.professional@gmail.com",
+    "url": "https://hieudoanm.github.io"
+  },
+  "license": "MIT",
+  "packageManager": "pnpm@12.30.1",
+  "engines": {
+    "node": "26.15.1"
+  },
+  "scripts": {
+    "lint": "make lint",
+    "test": "make test",
+    "build:wasm": "make build-wasm",
+    "build": "make build",
+    "format": "make format"
+  }
+}

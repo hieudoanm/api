@@ -1,6 +1,6 @@
 # Collections & formats
 
-Internally, api normalizes every spec into a single `ApiCollection` model —
+Internally, open.api normalizes every spec into a single `ApiCollection` model —
 folders, requests, parameters, bodies and auth — then emits that model in the
 target client's native format. Adding a new client means writing one emitter;
 the parser never changes.

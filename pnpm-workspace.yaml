@@ -2,7 +2,7 @@ packages:
   - 'packages/**'
   - '!packages/landing/out/**'
   - '!packages/landing/.next/**'
-  - 'crates/api-wasm'
+  - 'crates/open-api-wasm'
 
 minimumReleaseAge: 0
 

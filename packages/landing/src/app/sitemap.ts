@@ -3,7 +3,7 @@ import { getDocPages } from '@/lib/docs';
 
 export const dynamic = 'force-static';
 
-const SITE_URL = 'https://hieudoanm.github.io/api/';
+const SITE_URL = 'https://hieudoanm.github.io/open.api/';
 
 const sitemap = (): MetadataRoute.Sitemap => {
   const docs = getDocPages().map((p) => ({

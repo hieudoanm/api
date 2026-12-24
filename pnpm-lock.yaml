@@ -210,13 +210,13 @@ importers:
         specifier: 2.11.17
         version: 2.11.17
 
-  crates/api-wasm: {}
+  crates/open-api-wasm: {}
 
   packages/extensions/editors/vscode:
     dependencies:
-      '@api/wasm':
+      '@open-api/wasm':
         specifier: workspace:*
-        version: link:../../../../crates/api-wasm
+        version: link:../../../../crates/open-api-wasm
     devDependencies:
       '@eslint/js':
         specifier: 10.0.1
@@ -254,9 +254,9 @@ importers:
 
   packages/landing:
     dependencies:
-      '@api/wasm':
+      '@open-api/wasm':
         specifier: workspace:*
-        version: link:../../crates/api-wasm
+        version: link:../../crates/open-api-wasm
       '@tailwindcss/typography':
         specifier: 0.5.20
         version: 0.5.20(tailwindcss@4.3.5)

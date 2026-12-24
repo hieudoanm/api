@@ -1,4 +1,4 @@
-# api — Product Specification
+# open.api — Product Specification
 
 Product strategy · Functional requirements · Architecture · Data model ·
 Delivery roadmap
@@ -29,7 +29,7 @@ Delivery roadmap
 
 ## 1. Product vision
 
-`api` converts OpenAPI 3.x specifications into ready-to-import API client
+open.api converts OpenAPI 3.x specifications into ready-to-import API client
 collections (Postman, Bruno, Insomnia, Hoppscotch, REST Client, Thunder
 Client, Yaak, Hurl, Kreya, curl) and standalone browsable API documentation
 (Swagger UI, ReDoc, Scalar, Stoplight Elements, RapiDoc). One Rust core powers
@@ -45,7 +45,7 @@ a CLI, an MCP server, editor extensions, and no-install browser apps.
 
 ## 3. Scope and priorities
 
-- **P0** — `api convert` for all ten client formats; `api preview` doc sites.
+- **P0** — `open-api convert` for all ten client formats; `open-api preview` doc sites.
 - **P1** — MCP server, editor extensions, browser apps, batch/stdin workflows.
 
 ## 4. Functional requirements
@@ -56,22 +56,22 @@ See [`01-requirements.md`](01-requirements.md).
 
 ### Journey A — Convert a spec
 
-1. `api convert openapi.yaml --format postman --out ./collections`
+1. `open-api convert openapi.yaml --format postman --out ./collections`
 2. Import the generated collection into the client.
 
 ### Journey B — Publish docs
 
-1. `api preview openapi.yaml --format all --out ./docs`
+1. `open-api preview openapi.yaml --format all --out ./docs`
 2. Host the generated static HTML anywhere.
 
 ## 6. Application structure
 
-| Surface        | Purpose                                              |
-| -------------- | ---------------------------------------------------- |
-| `api` CLI      | Convert specs → collections/docs; stdin/stdout aware |
-| `api-mcp`      | MCP stdio JSON-RPC server over `api-core`            |
-| `@api/wasm`    | WASM bindings → landing web apps + editor extensions |
-| Landing `/app` | No-install converter and previewer in the browser    |
+| Surface          | Purpose                                              |
+| ---------------- | ---------------------------------------------------- |
+| `open-api` CLI   | Convert specs → collections/docs; stdin/stdout aware |
+| `open-api-mcp`   | MCP stdio JSON-RPC server over `open-api-core`       |
+| `@open-api/wasm` | WASM bindings → landing web apps + editor extensions |
+| Landing `/app`   | No-install converter and previewer in the browser    |
 
 ## 7. Technical architecture
 

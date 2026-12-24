@@ -17,10 +17,10 @@ usage() {
   cat <<'EOF'
 Usage: install-local.sh [--cli|--vscode|--zed|--jetbrains] [DEST]
 
-  --cli        Build the api CLI from source and install it (default)
-  --vscode     Build the VS Code extension and install extension-vscode-api.vsix
+  --cli        Build the open-api CLI from source and install it (default)
+  --vscode     Build the VS Code extension and install extension-vscode-open-api.vsix
   --zed        Build the Zed extension and point you at the source dir
-               (Install Dev Extension — api-core is a path dependency)
+               (Install Dev Extension — open-api-core is a path dependency)
   --jetbrains  Build the JetBrains plugin zip (./gradlew buildPlugin)
 
 DEST is the install path for --cli, the download directory for --vscode
@@ -64,18 +64,18 @@ install_cli() {
   # Pick a writable install destination.
   local dest="$DEST"
   if [ -z "$dest" ]; then
-    dest="$(command -v api 2>/dev/null || true)"
+    dest="$(command -v open-api 2>/dev/null || true)"
     if [ -n "$dest" ]; then
       log "Found existing install at $dest; will overwrite"
     elif [ "$OS" = "macos" ] && [ -d "/opt/homebrew/bin" ] && [ -w "/opt/homebrew/bin" ]; then
-      dest="/opt/homebrew/bin/api"
+      dest="/opt/homebrew/bin/open-api"
     elif [ "$OS" = "macos" ] && [ -d "/usr/local/bin" ] && [ -w "/usr/local/bin" ]; then
-      dest="/usr/local/bin/api"
+      dest="/usr/local/bin/open-api"
     elif [ -d "$HOME/.local/bin" ]; then
       mkdir -p "$HOME/.local/bin"
-      dest="$HOME/.local/bin/api"
+      dest="$HOME/.local/bin/open-api"
     elif [ "$OS" = "windows" ]; then
-      dest="$HOME/bin/api.exe"
+      dest="$HOME/bin/open-api.exe"
       mkdir -p "$HOME/bin"
     else
       die "Could not find a writable install directory; pass one explicitly."
@@ -88,9 +88,9 @@ install_cli() {
   [ -w "$dest_dir" ] || die "$dest_dir is not writable"
 
   log "Building release binary from $REPO_ROOT"
-  (cd "$REPO_ROOT" && cargo build --release -p api-cli)
+  (cd "$REPO_ROOT" && cargo build --release -p open-api-cli)
 
-  local bin="$REPO_ROOT/target/release/api"
+  local bin="$REPO_ROOT/target/release/open-api"
   [ "$OS" = "windows" ] && bin="$bin.exe"
   [ -x "$bin" ] || die "Build finished but $bin not found"
   log "Built $(wc -c < "$bin" | tr -d ' ') bytes at $bin"
@@ -98,7 +98,7 @@ install_cli() {
   log "Installing to $dest"
   cp "$bin" "$dest"
   chmod +x "$dest"
-  log "Installed api to $dest"
+  log "Installed open-api to $dest"
 
   if command -v "$dest" >/dev/null 2>&1; then
     log "Verifying install: $dest --version"
@@ -114,7 +114,7 @@ install_vscode() {
   log "Building VS Code extension (wasm + vsix)"
   rm -rf "$VSCODE_DIR/dist" "$VSCODE_DIR/build"
   (cd "$VSCODE_DIR" && pnpm build:wasm && pnpm package)
-  local vsix="$VSCODE_DIR/build/extension-vscode-api.vsix"
+  local vsix="$VSCODE_DIR/build/extension-vscode-open-api.vsix"
   [ -f "$vsix" ] || die "Expected $vsix after pnpm package"
 
   local dir="$DEST"
@@ -124,27 +124,27 @@ install_vscode() {
   if command -v code >/dev/null 2>&1; then
     log "Installing extension: code --install-extension $vsix"
     if code --install-extension "$vsix"; then
-      log "Installed api-vscode"
+      log "Installed open-api-vscode"
     else
       warn "code --install-extension failed; install $vsix manually"
-      cp "$vsix" "$dir/extension-vscode-api.vsix"
-      log "Copied $dir/extension-vscode-api.vsix"
+      cp "$vsix" "$dir/extension-vscode-open-api.vsix"
+      log "Copied $dir/extension-vscode-open-api.vsix"
     fi
   else
-    cp "$vsix" "$dir/extension-vscode-api.vsix"
-    log "Copied $dir/extension-vscode-api.vsix"
+    cp "$vsix" "$dir/extension-vscode-open-api.vsix"
+    log "Copied $dir/extension-vscode-open-api.vsix"
     cat <<EOF
 
 Next steps (VS Code):
   The 'code' CLI was not found. Install the extension manually:
   1. Open VS Code → Extensions view (Cmd+Shift+X)
   2. Click "…" → "Install from VSIX…"
-  3. Pick: $dir/extension-vscode-api.vsix
+  3. Pick: $dir/extension-vscode-open-api.vsix
 EOF
   fi
 }
 
-# --- Zed (source dir — api-core is a path dependency) ------------------------
+# --- Zed (source dir — open-api-core is a path dependency) ------------------------
 install_zed() {
   command -v cargo >/dev/null 2>&1 || die "cargo not found; install Rust from https://rustup.rs"
   command -v make >/dev/null 2>&1 || die "make not found"
@@ -160,8 +160,8 @@ Next steps (Zed):
   1. Open the command palette → "zed: install extension"
   2. Choose "Install Dev Extension"
   3. Select: $ZED_DIR
-  The extension links api-core by path, so it must build from this checkout.
-  Then use /api <spec.yaml|json> [format] or /api-formats in the assistant panel.
+  The extension links open-api-core by path, so it must build from this checkout.
+  Then use /open-api <spec.yaml|json> [format] or /open-api-formats in the assistant panel.
 EOF
 }
 
@@ -178,15 +178,15 @@ install_jetbrains() {
   local dir="$DEST"
   [ -z "$dir" ] && dir="$HOME/Downloads"
   mkdir -p "$dir"
-  cp "$zip" "$dir/extension-jetbrains-api.zip"
-  log "Copied $dir/extension-jetbrains-api.zip"
+  cp "$zip" "$dir/extension-jetbrains-open-api.zip"
+  log "Copied $dir/extension-jetbrains-open-api.zip"
   cat <<EOF
 
 Next steps (JetBrains):
   1. Open Settings → Plugins → ⚙ → "Install Plugin from Disk…"
-  2. Pick: $dir/extension-jetbrains-api.zip
-  The plugin shells out to the 'api' CLI — install it too
-  (./scripts/install-local.sh --cli) or set the path in Settings → Tools → api.
+  2. Pick: $dir/extension-jetbrains-open-api.zip
+  The plugin shells out to the 'open-api' CLI — install it too
+  (./scripts/install-local.sh --cli) or set the path in Settings → Tools → open.api.
 EOF
 }
 

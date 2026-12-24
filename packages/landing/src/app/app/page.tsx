@@ -70,8 +70,8 @@ const AppPage: FC = () => (
         OpenAPI tools in the browser.
       </h1>
       <p className="text-base-content/60 mx-auto mt-3 max-w-2xl text-lg">
-        The same <code>api-core</code> Rust engine that powers the CLI runs here
-        as WebAssembly. Nothing is uploaded.
+        The same <code>open-api-core</code> Rust engine that powers the CLI runs
+        here as WebAssembly. Nothing is uploaded.
       </p>
     </div>
 

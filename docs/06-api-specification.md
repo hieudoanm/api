@@ -1,23 +1,23 @@
 # 06 — API Specification
 
-`api` is a CLI; its contract is the command surface.
+`open-api` is a CLI; its contract is the command surface.
 
-## `api convert <spec>`
+## `open-api convert <spec>`
 
-| Flag       | Values                                                        |
-| ---------- | ------------------------------------------------------------- |
+| Flag       | Values                                                                                                      |
+| ---------- | ----------------------------------------------------------------------------------------------------------- |
 | `--format` | `postman` `bruno` `insomnia` `hoppscotch` `rest-client` `thunder-client` `yaak` `hurl` `kreya` `curl` `all` |
-| `--out`    | Output directory                                              |
-| input      | File path or `-` for stdin                                    |
+| `--out`    | Output directory                                                                                            |
+| input      | File path or `-` for stdin                                                                                  |
 
-## `api preview <spec>`
+## `open-api preview <spec>`
 
-| Flag       | Values                                              |
-| ---------- | --------------------------------------------------- |
+| Flag       | Values                                                    |
+| ---------- | --------------------------------------------------------- |
 | `--format` | `swagger-ui` `redoc` `scalar` `stoplight` `rapidoc` `all` |
-| `--out`    | Output directory                                    |
+| `--out`    | Output directory                                          |
 
-## MCP surface (`api-mcp`)
+## MCP surface (`open-api-mcp`)
 
 Newline-delimited JSON-RPC 2.0 over stdio: `initialize`, `tools/list`,
 `tools/call` for the conversion/preview operations.

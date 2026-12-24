@@ -1,0 +1,6 @@
+@host = jsonplaceholder.typicode.com
+@todoId = 1
+
+### Fetch a todo
+GET https://{{host}}/todos/{{todoId}}
+Accept: application/json

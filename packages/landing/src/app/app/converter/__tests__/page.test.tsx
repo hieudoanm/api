@@ -2,7 +2,7 @@ import { render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import ConverterPage, { metadata } from '../page';
 
-vi.mock('@api/wasm', () => ({
+vi.mock('@open-api/wasm', () => ({
   default: vi.fn(() => Promise.resolve()),
   init: vi.fn(() => Promise.resolve()),
   convert: vi.fn(() => '{"files":[]}'),

@@ -1,18 +1,18 @@
-# api documentation
+# open.api documentation
 
-api converts [OpenAPI](https://spec.openapis.org/) specifications into
+open.api converts [OpenAPI](https://spec.openapis.org/) specifications into
 ready-to-use API client collections for Postman, Bruno, Insomnia, Hoppscotch,
 REST Client, Thunder Client, Yaak, Hurl, Kreya and curl — so your team can start
 calling a real API in minutes instead of hand-building a collection request by
 request.
 
-api is a Rust workspace:
+open.api is a Rust workspace:
 
-- `api-core` — the conversion engine: OpenAPI parsing, an intermediate
+- `open-api-core` — the conversion engine: OpenAPI parsing, an intermediate
   collection model, and one emitter per client format.
-- `api-cli` — the `api` command-line binary on top of `api-core`.
-- `api-wasm` — WebAssembly bindings over `api-core`, consumed by the landing
-  page's in-browser converter.
+- `open-api-cli` — the `open-api` command-line binary on top of `open-api-core`.
+- `open-api-wasm` — WebAssembly bindings over `open-api-core`, consumed by the
+  landing page's in-browser converter.
 
 ## Contents
 
@@ -33,7 +33,7 @@ api is a Rust workspace:
 
 ### Guides
 
-- [Using api in CI](guides/ci.md)
+- [Using open.api in CI](guides/ci.md)
 
 ### Installation guides
 

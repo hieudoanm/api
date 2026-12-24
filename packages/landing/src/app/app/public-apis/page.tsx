@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 
 // Must match basePath in next.config.ts (GitHub Pages project site).
 // Used in raw HTML hrefs, so basePath is not applied automatically.
-const BASE_PATH = process.env.NODE_ENV === 'production' ? '/api' : '';
+const BASE_PATH = process.env.NODE_ENV === 'production' ? '/open.api' : '';
 
 const DOC_PATH = path.join(process.cwd(), 'src/docs/public-api.md');
 

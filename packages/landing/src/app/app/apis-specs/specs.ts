@@ -1,6 +1,6 @@
 // Must match basePath in next.config.ts (GitHub Pages project site).
 // Raw hrefs don't get basePath applied automatically.
-const BASE_PATH = process.env.NODE_ENV === 'production' ? '/api' : '';
+const BASE_PATH = process.env.NODE_ENV === 'production' ? '/open.api' : '';
 
 export interface ApiSpec {
   file: string;

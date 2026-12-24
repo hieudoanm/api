@@ -4,7 +4,7 @@ import CTA from '../CTA';
 
 const base = {
   title: 'Ready to convert?',
-  description: 'Point api at your spec.',
+  description: 'Point open.api at your spec.',
   primary: { label: 'Get started', href: '/docs/' },
 };
 
@@ -12,7 +12,9 @@ describe('CTA', () => {
   it('renders title, description and the primary link', () => {
     render(<CTA {...base} />);
     expect(screen.getByText('Ready to convert?')).toBeInTheDocument();
-    expect(screen.getByText('Point api at your spec.')).toBeInTheDocument();
+    expect(
+      screen.getByText('Point open.api at your spec.')
+    ).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Get started' })).toHaveAttribute(
       'href',
       '/docs'

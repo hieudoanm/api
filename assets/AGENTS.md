@@ -1,6 +1,6 @@
 # AGENTS.md — assets
 
-Canonical branding and demo media for api.
+Canonical branding and demo media for open.api.
 
 ## Layout
 
@@ -25,22 +25,22 @@ assets/sync-assets.sh    # after editing branding SVGs
   SVG feeds the landing page (`branding/*`).
 - `demo.gif` has no in-repo generator — flag to the user that it needs
   regeneration when `demo.svg` changes.
-- Terminal/demo text must match real `api` behaviour:
-  - Commands: `api convert <input> [-o dir] [-f formats] [--name] [--base-url]`,
-    `api formats`, `api --version`. Input is a file path or `-` for stdin —
+- Terminal/demo text must match real `open-api` behaviour:
+  - Commands: `open-api convert <input> [-o dir] [-f formats] [--name] [--base-url]`,
+    `open-api formats`, `open-api --version`. Input is a file path or `-` for stdin —
     there is **no URL fetching**.
   - `-f/--format` takes a comma-separated list (`postman,bruno,…`) or `all`;
     default is `postman`.
-  - Output lands in `<out>/<format>/…` (default `./api-collections`); `wrote …`
+  - Output lands in `<out>/<format>/…` (default `./open-api-collections`); `wrote …`
     diagnostics go to stderr.
 - Keep the demo dark-terminal aesthetic: `#0b0b0b` background, `#141414`
-  window, `#93c5fd` prompt (blue, matching the `api` theme), `#7dd3a8`
+  window, `#93c5fd` prompt (blue, matching the `open-api` theme), `#7dd3a8`
   success, mono font stack.
-- `og.svg` is 1280x640 (2:1); `logo.svg` is a 512x512 badge — bold "API"
-  wordmark (`#2563eb`, Helvetica/Arial/sans-serif, weight 800) on white. Keep
-  the font stack quote-free: ImageMagick's SVG renderer fails on quoted
-  family names, so `favicon.ico` is built via `rsvg-convert` → PNG → `magick`
-  instead of rendering the SVG directly.
+- `og.svg` is 1280x640 (2:1); `logo.svg` is a 512x512 badge using the
+  Phosphor file/arrow glyph on white. In SVG text, keep the font stack
+  quote-free: ImageMagick's SVG renderer fails on quoted family names, so
+  `favicon.ico` is built via `rsvg-convert` → PNG → `magick` instead of
+  rendering the SVG directly.
 
 ## Validation
 

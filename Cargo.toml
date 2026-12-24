@@ -1,12 +1,13 @@
 [workspace]
 resolver = "2"
 members = [
-  "crates/api-core",
-  "crates/api-cli",
-  "crates/api-mcp",
-  "crates/api-wasm",
+  "crates/open-api-core",
+  "crates/open-api-cli",
+  "crates/open-api-mcp",
+  "crates/open-api-wasm",
 ]
 exclude = [
+  "packages/desktop/rune",
   "packages/extensions/editors/zed",
 ]
 

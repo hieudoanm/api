@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-BASE_URL="https://github.com/hieudoanm/api/releases/download/latest"
+BASE_URL="https://github.com/hieudoanm/open.api/releases/download/latest"
 
 ts() { date '+%Y-%m-%dT%H:%M:%S%z'; }
 
@@ -14,12 +14,12 @@ usage() {
   cat <<'EOF'
 Usage: install.sh [--cli|--vscode|--zed|--jetbrains] [DEST]
 
-  --cli        Install the api CLI binary (default)
-  --vscode     Download the VS Code extension (extension-vscode-api.vsix) and install it
+  --cli        Install the open-api CLI binary (default)
+  --vscode     Download the VS Code extension (extension-vscode-open-api.vsix) and install it
   --zed        Clone the repo and point you at the Zed dev extension
-               (packages/extensions/editors/zed — api-core is a path dependency, so the
+               (packages/extensions/editors/zed — open-api-core is a path dependency, so the
                extension must be built from a full checkout)
-  --jetbrains  Download the JetBrains plugin zip (extension-jetbrains-api.zip)
+  --jetbrains  Download the JetBrains plugin zip (extension-jetbrains-open-api.zip)
 
 DEST is the install path for --cli, the download directory for --vscode
 and --jetbrains, or the parent directory for --zed.
@@ -65,12 +65,12 @@ download() { # url dest
 install_cli() {
   local asset
   case "$OS/$ARCH" in
-    macos/arm64)   asset=cli-api-aarch64-apple-darwin ;;
-    macos/x86_64)  asset=cli-api-x86_64-apple-darwin ;;
-    linux/x86_64)  asset=cli-api-x86_64-unknown-linux-gnu ;;
-    linux/arm64|linux/aarch64) asset=cli-api-aarch64-unknown-linux-gnu ;;
-    windows/arm64|windows/aarch64) asset=cli-api-aarch64-pc-windows-msvc.exe ;;
-    windows/*)     asset=cli-api-x86_64-pc-windows-msvc.exe ;;
+    macos/arm64)   asset=cli-open-api-aarch64-apple-darwin ;;
+    macos/x86_64)  asset=cli-open-api-x86_64-apple-darwin ;;
+    linux/x86_64)  asset=cli-open-api-x86_64-unknown-linux-gnu ;;
+    linux/arm64|linux/aarch64) asset=cli-open-api-aarch64-unknown-linux-gnu ;;
+    windows/arm64|windows/aarch64) asset=cli-open-api-aarch64-pc-windows-msvc.exe ;;
+    windows/*)     asset=cli-open-api-x86_64-pc-windows-msvc.exe ;;
     *)             die "No release asset for $OS/$ARCH; build from source with scripts/install-local.sh" ;;
   esac
   local url="$BASE_URL/$asset"
@@ -78,18 +78,18 @@ install_cli() {
   # Pick a writable install destination.
   local dest="$DEST"
   if [ -z "$dest" ]; then
-    dest="$(command -v api 2>/dev/null || true)"
+    dest="$(command -v open-api 2>/dev/null || true)"
     if [ -n "$dest" ]; then
       log "Found existing install at $dest; will overwrite"
     elif [ "$OS" = "macos" ] && [ -d "/opt/homebrew/bin" ] && [ -w "/opt/homebrew/bin" ]; then
-      dest="/opt/homebrew/bin/api"
+      dest="/opt/homebrew/bin/open-api"
     elif [ "$OS" = "macos" ] && [ -d "/usr/local/bin" ] && [ -w "/usr/local/bin" ]; then
-      dest="/usr/local/bin/api"
+      dest="/usr/local/bin/open-api"
     elif [ -d "$HOME/.local/bin" ]; then
       mkdir -p "$HOME/.local/bin"
-      dest="$HOME/.local/bin/api"
+      dest="$HOME/.local/bin/open-api"
     elif [ "$OS" = "windows" ]; then
-      dest="$HOME/bin/api.exe"
+      dest="$HOME/bin/open-api.exe"
       mkdir -p "$HOME/bin"
     else
       die "Could not find a writable install directory; pass one explicitly."
@@ -109,7 +109,7 @@ install_cli() {
   log "Installing to $dest"
   mv "$tmp" "$dest"
   chmod +x "$dest" 2>/dev/null || true
-  log "Installed api to $dest"
+  log "Installed open-api to $dest"
 
   if command -v "$dest" >/dev/null 2>&1; then
     log "Verifying install: $dest --version"
@@ -124,13 +124,13 @@ install_vscode() {
   local dir="$DEST"
   [ -z "$dir" ] && dir="$HOME/Downloads"
   mkdir -p "$dir"
-  local vsix="$dir/extension-vscode-api.vsix"
-  download "$BASE_URL/extension-vscode-api.vsix" "$vsix"
+  local vsix="$dir/extension-vscode-open-api.vsix"
+  download "$BASE_URL/extension-vscode-open-api.vsix" "$vsix"
 
   if command -v code >/dev/null 2>&1; then
     log "Installing extension: code --install-extension $vsix"
     if code --install-extension "$vsix"; then
-      log "Installed api-vscode"
+      log "Installed open-api-vscode"
     else
       warn "code --install-extension failed; install $vsix manually"
     fi
@@ -146,19 +146,19 @@ EOF
   fi
 }
 
-# --- Zed (source checkout — api-core is a path dependency) -------------------
+# --- Zed (source checkout — open-api-core is a path dependency) -------------------
 install_zed() {
   command -v git >/dev/null 2>&1 || die "git not found; install git first"
   local dir="$DEST"
   [ -z "$dir" ] && dir="$HOME/Downloads"
   mkdir -p "$dir"
-  local dest="$dir/api"
+  local dest="$dir/open.api"
   if [ -d "$dest/.git" ]; then
     log "Found existing checkout at $dest; pulling latest"
     git -C "$dest" pull --ff-only || warn "git pull failed; using existing checkout"
   else
-    log "Cloning https://github.com/hieudoanm/api.git into $dest"
-    git clone --depth 1 https://github.com/hieudoanm/api.git "$dest"
+    log "Cloning https://github.com/hieudoanm/open.api.git into $dest"
+    git clone --depth 1 https://github.com/hieudoanm/open.api.git "$dest"
   fi
   local zed_dir="$dest/packages/extensions/editors/zed"
   [ -f "$zed_dir/extension.toml" ] || die "Expected $zed_dir/extension.toml in the checkout"
@@ -168,8 +168,8 @@ Next steps (Zed):
   1. Open the command palette → "zed: install extension"
   2. Choose "Install Dev Extension"
   3. Select: $zed_dir
-  The extension links api-core by path, so it must build from this checkout.
-  Then use /api <spec.yaml|json> [format] or /api-formats in the assistant panel.
+  The extension links open-api-core by path, so it must build from this checkout.
+  Then use /open-api <spec.yaml|json> [format] or /open-api-formats in the assistant panel.
 EOF
 }
 
@@ -178,15 +178,15 @@ install_jetbrains() {
   local dir="$DEST"
   [ -z "$dir" ] && dir="$HOME/Downloads"
   mkdir -p "$dir"
-  local zip="$dir/extension-jetbrains-api.zip"
-  download "$BASE_URL/extension-jetbrains-api.zip" "$zip"
+  local zip="$dir/extension-jetbrains-open-api.zip"
+  download "$BASE_URL/extension-jetbrains-open-api.zip" "$zip"
   cat <<EOF
 
 Next steps (JetBrains):
   1. Open Settings → Plugins → ⚙ → "Install Plugin from Disk…"
   2. Pick: $zip
-  The plugin shells out to the 'api' CLI — install it too
-  (./scripts/install.sh --cli) or set the path in Settings → Tools → api.
+  The plugin shells out to the 'open-api' CLI — install it too
+  (./scripts/install.sh --cli) or set the path in Settings → Tools → open.api.
 EOF
 }
 

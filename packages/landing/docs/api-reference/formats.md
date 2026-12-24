@@ -1,6 +1,6 @@
 # Output formats
 
-`api convert --format <name>` accepts: `postman`, `bruno`, `insomnia`,
+`open-api convert --format <name>` accepts: `postman`, `bruno`, `insomnia`,
 `hoppscotch`, `rest-client`, `thunder-client`, `yaak`, `hurl`, `kreya`, `curl` —
 or `all` to emit every format at once.
 
@@ -86,7 +86,7 @@ files.
 
 ## Documentation previews
 
-`api preview --format <name>` accepts: `swagger-ui`, `redoc`, `scalar`,
+`open-api preview --format <name>` accepts: `swagger-ui`, `redoc`, `scalar`,
 `stoplight`, `rapidoc` — or `all`. Each emits a single self-contained HTML file
 that loads its UI from a CDN and embeds the OpenAPI document, so the result can
 be opened offline-of-our-server (it still needs internet for the CDN assets) or

@@ -1,4 +1,4 @@
-import init from '@api/wasm';
+import init from '@open-api/wasm';
 
 export interface WasmFile {
   format: string;
@@ -53,7 +53,7 @@ export const downloadBlob = (blob: Blob, filename: string): void => {
 };
 
 // Must match basePath in next.config.ts (GitHub Pages project site).
-const BASE_PATH = process.env.NODE_ENV === 'production' ? '/api' : '';
+const BASE_PATH = process.env.NODE_ENV === 'production' ? '/open.api' : '';
 
 const SPEC_FILE_PATTERN = /^[\w.-]+\.(yaml|yml|json)$/;
 

@@ -29,10 +29,9 @@ describe('NotFound', () => {
   it('renders the 404 message and home link', () => {
     render(<NotFound />);
     expect(screen.getByText('404')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Back to api' })).toHaveAttribute(
-      'href',
-      '/'
-    );
+    expect(
+      screen.getByRole('link', { name: 'Back to open.api' })
+    ).toHaveAttribute('href', '/');
   });
 });
 

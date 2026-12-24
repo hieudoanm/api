@@ -18,7 +18,7 @@ describe('RootLayout', () => {
         <p>content</p>
       </RootLayout>
     );
-    expect(screen.getAllByText('API').length).toBeGreaterThan(0);
+    expect(screen.getAllByText('open.api').length).toBeGreaterThan(0);
     expect(
       screen.getByText(/OpenAPI to API client collections/)
     ).toBeInTheDocument();

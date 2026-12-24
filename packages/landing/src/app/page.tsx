@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   alternates: { canonical: '/' },
 };
 
-const GITHUB = 'https://github.com/hieudoanm/api';
+const GITHUB = 'https://github.com/hieudoanm/open.api';
 
 type TokKind =
   'prompt' | 'cmd' | 'flag' | 'str' | 'key' | 'url' | 'dim' | 'ok' | 'err';
@@ -97,7 +97,7 @@ const FEATURES: Feature[] = [
   },
   {
     title: 'One Rust binary',
-    body: 'api-core does the conversion, api-cli is a thin clap binary on top. Small, fast, auditable — cargo install and go.',
+    body: 'open-api-core does the conversion, open-api-cli is a thin clap binary on top. Small, fast, auditable — cargo install and go.',
     icon: PiPackage,
   },
   {
@@ -112,7 +112,7 @@ const FEATURES: Feature[] = [
   },
   {
     title: 'Library + CLI',
-    body: 'api-core is a normal Rust crate — embed conversion in your own tooling, generators or doc pipelines, not just the CLI.',
+    body: 'open-api-core is a normal Rust crate — embed conversion in your own tooling, generators or doc pipelines, not just the CLI.',
     icon: PiTerminal,
   },
 ];
@@ -193,7 +193,7 @@ const Home: NextPage = () => (
       {/* hero */}
       <Hero
         title="Your OpenAPI spec, in every API client your team uses."
-        description="api is a Rust CLI that converts OpenAPI 3.x documents into ready-to-import collections for Postman, Bruno, Insomnia, Hoppscotch, REST Client, Thunder Client, Yaak, Hurl, Kreya and curl — folders, parameters, bodies and auth included. One binary, no cloud, no accounts."
+        description="open.api is a Rust CLI that converts OpenAPI 3.x documents into ready-to-import collections for Postman, Bruno, Insomnia, Hoppscotch, REST Client, Thunder Client, Yaak, Hurl, Kreya and curl — folders, parameters, bodies and auth included. One binary, no cloud, no accounts."
         primary={{ label: 'Get started', href: '#quickstart' }}
         secondary={{ label: 'Source on GitHub', href: GITHUB, external: true }}
         stats={[
@@ -207,12 +207,12 @@ const Home: NextPage = () => (
               { t: '$ ', c: 'prompt' },
               { t: 'cargo', c: 'cmd' },
               {
-                t: ' install --git https://github.com/hieudoanm/api api-cli',
+                t: ' install --git https://github.com/hieudoanm/open.api open-api-cli',
               },
             ],
             [
               { t: '$ ', c: 'prompt' },
-              { t: 'api', c: 'cmd' },
+              { t: 'open-api', c: 'cmd' },
               { t: ' convert openapi.yaml ', c: 'dim' },
               { t: '--format', c: 'flag' },
               { t: ' all ', c: 'dim' },
@@ -281,7 +281,7 @@ const Home: NextPage = () => (
 
       <Features
         title="Spec in. Collections out. Nothing else."
-        description="api-core parses the OpenAPI document once into a normalized model — folders, requests, parameters, bodies, auth — and each emitter renders it in a client's native format."
+        description="open-api-core parses the OpenAPI document once into a normalized model — folders, requests, parameters, bodies, auth — and each emitter renders it in a client's native format."
         features={FEATURES}
       />
 
@@ -356,14 +356,14 @@ const Home: NextPage = () => (
                   { t: '$ ', c: 'prompt' },
                   { t: 'git', c: 'cmd' },
                   {
-                    t: ' clone https://github.com/hieudoanm/api',
+                    t: ' clone https://github.com/hieudoanm/open.api',
                     c: 'url',
                   },
                 ],
                 [
                   { t: '$ ', c: 'prompt' },
                   { t: 'cd', c: 'cmd' },
-                  { t: ' api', c: 'dim' },
+                  { t: ' open.api', c: 'dim' },
                 ],
                 [
                   { t: '$ ', c: 'prompt' },
@@ -371,27 +371,27 @@ const Home: NextPage = () => (
                   { t: ' build ', c: 'dim' },
                   { t: '--release', c: 'flag' },
                   { t: ' -p ', c: 'dim' },
-                  { t: 'api-cli', c: 'flag' },
+                  { t: 'open-api-cli', c: 'flag' },
                 ],
                 [
                   { t: '$ ', c: 'prompt' },
-                  { t: './target/release/api', c: 'cmd' },
+                  { t: './target/release/open-api', c: 'cmd' },
                   { t: ' --version', c: 'dim' },
                 ],
-                [{ t: 'api 0.0.1', c: 'ok' }],
+                [{ t: 'open-api 0.0.1', c: 'ok' }],
               ]}
             />
             <Terminal
               lines={[
                 [
                   { t: '$ ', c: 'prompt' },
-                  { t: 'api', c: 'cmd' },
+                  { t: 'open-api', c: 'cmd' },
                   { t: ' convert', c: 'dim' },
                   { t: ' petstore.yaml', c: 'str' },
                 ],
                 [
                   { t: '$ ', c: 'prompt' },
-                  { t: 'api', c: 'cmd' },
+                  { t: 'open-api', c: 'cmd' },
                   { t: ' convert', c: 'dim' },
                   { t: ' petstore.yaml ', c: 'str' },
                   { t: '--format', c: 'flag' },
@@ -409,7 +409,7 @@ const Home: NextPage = () => (
                 ],
                 [
                   { t: '$ ', c: 'prompt' },
-                  { t: 'api', c: 'cmd' },
+                  { t: 'open-api', c: 'cmd' },
                   { t: ' convert', c: 'dim' },
                   { t: ' petstore.json ', c: 'str' },
                   { t: '--format', c: 'flag' },
@@ -437,7 +437,7 @@ const Home: NextPage = () => (
 
       <CTA
         title="Stop hand-building collections."
-        description="Point api at your OpenAPI spec and let your team import the result into whichever client they already use."
+        description="Point open.api at your OpenAPI spec and let your team import the result into whichever client they already use."
         primary={{ label: 'Download', href: '/downloads/' }}
         secondary={{ label: 'View Docs', href: '/docs/' }}
       />

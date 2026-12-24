@@ -1,5 +1,5 @@
 import * as vscode from 'vscode';
-import { http_parse, http_prepare } from '@api/wasm';
+import { http_parse, http_prepare } from '@open-api/wasm';
 import { ensureWasm } from './wasm';
 
 const HTTP_RE = /\.(http|rest)$/i;
@@ -35,7 +35,7 @@ const parseFile = (source: string): HttpFileInfo =>
 
 const httpVariables = (): Record<string, string> => {
   const configured = vscode.workspace
-    .getConfiguration('api')
+    .getConfiguration('openApi')
     .get<Record<string, string>>('httpVariables', {});
   return configured ?? {};
 };
@@ -148,7 +148,7 @@ export const runHttp = async (): Promise<void> => {
   ensureWasm();
   const file = parseFile(source);
   if (file.requests.length === 0) {
-    vscode.window.showWarningMessage('api: no requests found in file');
+    vscode.window.showWarningMessage('open.api: no requests found in file');
     return;
   }
   const selector = await pickRequest(file);
@@ -158,7 +158,9 @@ export const runHttp = async (): Promise<void> => {
   const preparedJson = http_prepare(source, varsJson, selector);
   const prepared = (JSON.parse(preparedJson) as PreparedResult).requests;
   if (prepared.length === 0) {
-    vscode.window.showWarningMessage('api: request selector matched nothing');
+    vscode.window.showWarningMessage(
+      'open.api: request selector matched nothing'
+    );
     return;
   }
 
@@ -170,7 +172,7 @@ export const runHttp = async (): Promise<void> => {
   }
 
   const report = formatReport(outcomes);
-  const channel = vscode.window.createOutputChannel('api HTTP');
+  const channel = vscode.window.createOutputChannel('open-api HTTP');
   channel.clear();
   channel.appendLine(report);
   channel.show(true);
@@ -178,17 +180,17 @@ export const runHttp = async (): Promise<void> => {
   const failed = outcomes.filter((o) => o.error).length;
   if (failed > 0) {
     vscode.window.showErrorMessage(
-      `api: ${failed}/${outcomes.length} request(s) failed — see api HTTP output`
+      `open.api: ${failed}/${outcomes.length} request(s) failed — see open-api HTTP output`
     );
   } else {
     vscode.window.showInformationMessage(
-      `api: ran ${outcomes.length} request(s) — see api HTTP output`
+      `open.api: ran ${outcomes.length} request(s) — see open-api HTTP output`
     );
   }
 };
 
 export const registerHttp = (context: vscode.ExtensionContext): void => {
   context.subscriptions.push(
-    vscode.commands.registerCommand('api.runHttp', runHttp)
+    vscode.commands.registerCommand('openApi.runHttp', runHttp)
   );
 };

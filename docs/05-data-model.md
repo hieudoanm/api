@@ -3,7 +3,7 @@
 - **Input:** OpenAPI 3.x document (JSON or YAML). Parsed into an internal
   spec model; `$ref`s are resolved during parse.
 - **Intermediate model:** a format-neutral collection model in
-  `crates/api-core/src/model.rs` — operations, parameters, request bodies,
+  `crates/open-api-core/src/model.rs` — operations, parameters, request bodies,
   responses, auth schemes, servers. Every emitter renders this model, so a
   new client format never touches the parser.
 - **Output artifacts:** per-format directory trees or archives (Postman

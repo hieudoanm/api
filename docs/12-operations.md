@@ -26,12 +26,12 @@ provided.
 
 - `assets/svg-to-png.sh` — SVG → PNG for branding/demo.
 - `assets/sync-assets.sh` — sync canonical SVGs into `packages/landing/public`.
-- `pnpm --filter @api/wasm run build:wasm` — rebuild `crates/api-wasm/pkg`.
+- `pnpm --filter @open-api/wasm run build:wasm` — rebuild `crates/open-api-wasm/pkg`.
 - `examples/examples.sh` — regenerate all sample collections/docs.
 
 ## Deployment
 
-- Landing + web apps: CI builds `packages/landing` with `BASE_PATH=/api`
+- Landing + web apps: CI builds `packages/landing` with `BASE_PATH=/open.api`
   and deploys `out/` to GitHub Pages.
 - WASM pkg is a build artifact — CI rebuilds it; do not commit `pkg/`.
 
@@ -39,11 +39,11 @@ provided.
 
 - Converter is offline and deterministic — bugs reproduce from the spec
   file alone; keep the failing spec as a fixture.
-- MCP issues: test with `api-mcp` directly over stdio before debugging
+- MCP issues: test with `open-api-mcp` directly over stdio before debugging
   clients.
-- Landing issues: `pnpm --filter @api/landing dev` serves at `/api/`.
+- Landing issues: `pnpm --filter @open-api/landing dev` serves at `/open.api/`.
 
 ## Security
 
-- No telemetry or network egress in `api-core`.
+- No telemetry or network egress in `open-api-core`.
 - Editor extensions execute only local conversion (WASM or CLI subprocess).

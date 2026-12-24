@@ -8,7 +8,7 @@
   REST Client, Thunder Client, Yaak, Hurl, Kreya and curl (`--format all`
   emits every format in one run).
 - **FR-3** Emit standalone browsable doc sites: Swagger UI, ReDoc, Scalar,
-  Stoplight Elements, RapiDoc (`api preview`).
+  Stoplight Elements, RapiDoc (`open-api preview`).
 - **FR-4** Accept input from a file path or `-` (stdin); write to `--out`
   or stdout-friendly layouts.
 - **FR-5** Expose the same conversion engine over MCP (stdio JSON-RPC) and
@@ -18,7 +18,7 @@
 
 ## Non-functional requirements
 
-- **NFR-1** Single Rust core (`api-core`) — CLI, MCP, WASM and extensions
+- **NFR-1** Single Rust core (`open-api-core`) — CLI, MCP, WASM and extensions
   must not fork conversion logic.
 - **NFR-2** Offline operation: no network access at conversion time.
 - **NFR-3** Deterministic output: same spec + same version → same bytes.

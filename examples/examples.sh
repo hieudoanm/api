@@ -12,7 +12,7 @@
 #
 # Environment:
 #   FORMATS          comma-separated client formats or "all" (default: all)
-#   PREVIEW          set to 0 to skip `api preview` (default: 1)
+#   PREVIEW          set to 0 to skip `open-api preview` (default: 1)
 #   PREVIEW_FORMATS  comma-separated preview formats or "all"
 #                    (default: all — swagger-ui, redoc, scalar, stoplight, rapidoc)
 #   OUT              output directory (default: examples/output)
@@ -20,7 +20,7 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-BIN="$ROOT/target/release/api"
+BIN="$ROOT/target/release/open-api"
 SPEC="$ROOT/examples/petstore.yaml"
 OUT="${OUT:-$ROOT/examples/output}"
 FORMATS="${FORMATS:-all}"
@@ -28,7 +28,7 @@ PREVIEW="${PREVIEW:-1}"
 PREVIEW_FORMATS="${PREVIEW_FORMATS:-all}"
 
 if [[ ! -x "$BIN" ]]; then
-    echo "error: $BIN not found; run 'cargo build --release -p api-cli' first" >&2
+    echo "error: $BIN not found; run 'cargo build --release -p open-api-cli' first" >&2
     exit 1
 fi
 

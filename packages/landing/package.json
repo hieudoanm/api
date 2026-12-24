@@ -1,5 +1,5 @@
 {
-  "name": "@api/landing",
+  "name": "@open-api/landing",
   "version": "0.0.1",
   "private": true,
   "packageManager": "pnpm@12.30.1",
@@ -18,7 +18,7 @@
     "e2e:screenshots": "node e2e/screenshots.mjs"
   },
   "dependencies": {
-    "@api/wasm": "workspace:*",
+    "@open-api/wasm": "workspace:*",
     "@tailwindcss/typography": "0.5.20",
     "daisyui": "5.8.3",
     "fflate": "0.8.4",

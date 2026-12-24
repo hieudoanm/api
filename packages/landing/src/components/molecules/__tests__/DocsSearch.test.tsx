@@ -14,14 +14,14 @@ const INDEX = [
     title: 'Quickstart',
     section: 'getting-started',
     headings: ['Install the CLI', 'Convert a spec'],
-    text: 'Install api with cargo install then run api convert on your OpenAPI spec.',
+    text: 'Install open.api with cargo install then run open-api convert on your OpenAPI spec.',
   },
   {
     slug: 'api-reference/formats',
     title: 'Output formats',
     section: 'api-reference',
     headings: ['Postman', 'Bruno'],
-    text: 'Supported output formats for api collections.',
+    text: 'Supported output formats for open.api collections.',
   },
 ];
 
@@ -150,7 +150,7 @@ describe('DocsSearch ranking and keyboard', () => {
     const input = screen.getByRole('searchbox', { name: 'Search docs' });
     fireEvent.focus(input);
     fireEvent.change(input, { target: { value: 'api' } });
-    await screen.findAllByText(/api/i);
+    await screen.findAllByText(/open.api/i);
     fireEvent.keyDown(input, { key: 'ArrowDown' });
     fireEvent.keyDown(input, { key: 'ArrowDown' });
     fireEvent.keyDown(input, { key: 'ArrowUp' });

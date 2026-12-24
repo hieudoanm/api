@@ -1,6 +1,6 @@
 {
-  "name": "api-vscode",
-  "displayName": "api",
+  "name": "open-api-vscode",
+  "displayName": "open.api",
   "icon": "icons/icon.png",
   "description": "Convert OpenAPI 3.x specs into API client collections (Postman, Bruno, Insomnia, and more)",
   "version": "0.0.1",
@@ -14,11 +14,11 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/hieudoanm/api.git"
+    "url": "git+https://github.com/hieudoanm/open.api.git"
   },
-  "homepage": "https://github.com/hieudoanm/api",
+  "homepage": "https://github.com/hieudoanm/open.api",
   "bugs": {
-    "url": "https://github.com/hieudoanm/api/issues"
+    "url": "https://github.com/hieudoanm/open.api/issues"
   },
   "categories": [
     "Other"
@@ -29,7 +29,7 @@
     "postman",
     "bruno",
     "insomnia",
-    "api",
+    "open-api",
     "rest"
   ],
   "packageManager": "pnpm@12.30.1",
@@ -39,59 +39,59 @@
   },
   "main": "./dist/extension.js",
   "activationEvents": [
-    "onCommand:api.convertSpec",
-    "onCommand:api.runHttp"
+    "onCommand:openApi.convertSpec",
+    "onCommand:openApi.runHttp"
   ],
   "contributes": {
     "commands": [
       {
-        "command": "api.convertSpec",
+        "command": "openApi.convertSpec",
         "title": "Convert OpenAPI Spec",
-        "category": "api"
+        "category": "open.api"
       },
       {
-        "command": "api.runHttp",
+        "command": "openApi.runHttp",
         "title": "Run .http Request",
-        "category": "api"
+        "category": "open.api"
       }
     ],
     "menus": {
       "explorer/context": [
         {
-          "command": "api.convertSpec",
+          "command": "openApi.convertSpec",
           "when": "resourceExtname =~ /\\.(yaml|yml|json)$/",
           "group": "navigation"
         },
         {
-          "command": "api.runHttp",
+          "command": "openApi.runHttp",
           "when": "resourceExtname =~ /\\.(http|rest)$/",
           "group": "navigation"
         }
       ],
       "editor/title": [
         {
-          "command": "api.convertSpec",
+          "command": "openApi.convertSpec",
           "when": "resourceExtname =~ /\\.(yaml|yml|json)$/",
           "group": "navigation"
         },
         {
-          "command": "api.runHttp",
+          "command": "openApi.runHttp",
           "when": "resourceExtname =~ /\\.(http|rest)$/",
           "group": "navigation"
         }
       ],
       "editor/context": [
         {
-          "command": "api.convertSpec",
+          "command": "openApi.convertSpec",
           "when": "resourceExtname =~ /\\.(yaml|yml|json)$/",
           "group": "1_modification"
         }
       ]
     },
     "configuration": {
-      "title": "api",
+      "title": "open.api",
       "properties": {
-        "api.httpVariables": {
+        "openApi.httpVariables": {
           "type": "object",
           "default": {},
           "description": "Variables for {{name}} placeholders in .http files (merged under the file's own @vars)."
@@ -100,18 +100,18 @@
     }
   },
   "scripts": {
-    "build:wasm": "make -C ../../../../crates/api-wasm build-wasm",
+    "build:wasm": "make -C ../../../../crates/open-api-wasm build-wasm",
     "build": "node scripts/build.mjs",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "format": "prettier --cache --write .",
     "format:check": "prettier --cache --check .",
-    "package": "pnpm build && rimraf build && mkdir -p build && vsce package --no-dependencies --out build/extension-vscode-api.vsix",
+    "package": "pnpm build && rimraf build && mkdir -p build && vsce package --no-dependencies --out build/extension-vscode-open-api.vsix",
     "clean": "rimraf dist build"
   },
   "dependencies": {
-    "@api/wasm": "workspace:*"
+    "@open-api/wasm": "workspace:*"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",

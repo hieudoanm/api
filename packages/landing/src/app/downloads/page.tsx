@@ -17,11 +17,11 @@ import type { DownloadCell } from '@/components/templates/DownloadsTemplate';
 export const metadata: Metadata = {
   title: 'Downloads',
   description:
-    'Download the api CLI for macOS, Windows, and Linux, or install the VS Code and Zed extensions.',
+    'Download the open-api CLI for macOS, Windows, and Linux, or install the VS Code and Zed extensions.',
   alternates: { canonical: '/downloads/' },
 };
 
-const GITHUB = 'https://github.com/hieudoanm/api';
+const GITHUB = 'https://github.com/hieudoanm/open.api';
 const RELEASES = `${GITHUB}/releases/latest/download`;
 const RELEASE_PAGE = `${GITHUB}/releases/latest`;
 const INSTALL_SH = `curl -fsSL ${GITHUB}/raw/master/scripts/install.sh`;
@@ -34,9 +34,9 @@ const CLI: DownloadCell[] = [
     assets: [
       {
         label: 'Apple Silicon',
-        href: `${RELEASES}/cli-api-aarch64-apple-darwin`,
+        href: `${RELEASES}/cli-open-api-aarch64-apple-darwin`,
       },
-      { label: 'Intel', href: `${RELEASES}/cli-api-x86_64-apple-darwin` },
+      { label: 'Intel', href: `${RELEASES}/cli-open-api-x86_64-apple-darwin` },
     ],
   },
   {
@@ -44,8 +44,14 @@ const CLI: DownloadCell[] = [
     icon: PiLinuxLogo,
     desc: 'x86_64 GNU/Linux distributions.',
     assets: [
-      { label: 'x86_64', href: `${RELEASES}/cli-api-x86_64-unknown-linux-gnu` },
-      { label: 'ARM64', href: `${RELEASES}/cli-api-aarch64-unknown-linux-gnu` },
+      {
+        label: 'x86_64',
+        href: `${RELEASES}/cli-open-api-x86_64-unknown-linux-gnu`,
+      },
+      {
+        label: 'ARM64',
+        href: `${RELEASES}/cli-open-api-aarch64-unknown-linux-gnu`,
+      },
     ],
   },
   {
@@ -53,10 +59,13 @@ const CLI: DownloadCell[] = [
     icon: PiWindowsLogo,
     desc: 'Windows 10/11, x86_64.',
     assets: [
-      { label: '.exe', href: `${RELEASES}/cli-api-x86_64-pc-windows-msvc.exe` },
+      {
+        label: '.exe',
+        href: `${RELEASES}/cli-open-api-x86_64-pc-windows-msvc.exe`,
+      },
       {
         label: 'ARM64 (.exe)',
-        href: `${RELEASES}/cli-api-aarch64-pc-windows-msvc.exe`,
+        href: `${RELEASES}/cli-open-api-aarch64-pc-windows-msvc.exe`,
       },
     ],
   },
@@ -70,7 +79,7 @@ const EDITOR_EXT: DownloadCell[] = [
     assets: [
       {
         label: 'VS Code (.vsix)',
-        href: `${RELEASES}/extension-vscode-api.vsix`,
+        href: `${RELEASES}/extension-vscode-open-api.vsix`,
       },
     ],
   },
@@ -79,7 +88,10 @@ const EDITOR_EXT: DownloadCell[] = [
     icon: PiTerminal,
     desc: 'Zed editor extension.',
     assets: [
-      { label: 'Zed (.tar.gz)', href: `${RELEASES}/extension-zed-api.tar.gz` },
+      {
+        label: 'Zed (.tar.gz)',
+        href: `${RELEASES}/extension-zed-open-api.tar.gz`,
+      },
     ],
   },
   {
@@ -89,7 +101,7 @@ const EDITOR_EXT: DownloadCell[] = [
     assets: [
       {
         label: 'JetBrains (.zip)',
-        href: `${RELEASES}/extension-jetbrains-api.zip`,
+        href: `${RELEASES}/extension-jetbrains-open-api.zip`,
       },
     ],
   },
@@ -99,7 +111,7 @@ const MODELS: DownloadCell[] = [];
 
 const Downloads: FC = () => (
   <DownloadsTemplate
-    title="Download api"
+    title="Download open.api"
     tagline="Prebuilt binaries for every desktop platform, plus editor extensions."
     releaseUrl={RELEASE_PAGE}
     sections={[

@@ -1,29 +1,29 @@
-# api for JetBrains IDEs
+# open.api for JetBrains IDEs
 
-IntelliJ Platform plugin for [api](https://github.com/hieudoanm/api) — convert
+IntelliJ Platform plugin for [open.api](https://github.com/hieudoanm/open.api) — convert
 OpenAPI 3.x JSON/YAML specs into API client collections and HTML docs previews.
 Kotlin, built with the `org.jetbrains.intellij` Gradle plugin.
 
 ## Features
 
-- **Convert OpenAPI Spec** — `api → Convert OpenAPI Spec` converts the spec
+- **Convert OpenAPI Spec** — `open.api → Convert OpenAPI Spec` converts the spec
   backing the current editor (or a file picked via dialog) into one of the
   client formats: postman, bruno, insomnia, hoppscotch, rest-client,
   thunder-client, yaak, hurl, kreya, curl — or `all`. Output lands in
-  `api-collections/<format>/…` next to the spec file.
+  `open-api-collections/<format>/…` next to the spec file.
 - **Preview OpenAPI Spec** — same flow for the docs-UI formats: swagger-ui,
   redoc, scalar, stoplight, rapidoc — or `all`. Output lands in
-  `api-docs/<format>/…`.
-- **List api Formats** — shows the client formats supported by the installed
-  `api` CLI.
-- **Configurable CLI path** — Settings → Tools → api.
+  `open-api-docs/<format>/…`.
+- **List open.api Formats** — shows the client formats supported by the installed
+  `open-api` CLI.
+- **Configurable CLI path** — Settings → Tools → open.api.
 
 ## Requirements
 
 - A JetBrains IDE 2024.3+ (IntelliJ IDEA Community, Ultimate, PyCharm, etc.).
-- The `api` CLI on `PATH`, or set the path in Settings → Tools → api.
+- The `open-api` CLI on `PATH`, or set the path in Settings → Tools → open.api.
   Install it with `scripts/install.sh` from the
-  [api repository](https://github.com/hieudoanm/api).
+  [open.api repository](https://github.com/hieudoanm/open.api).
 
 ## Build & run
 
@@ -52,8 +52,8 @@ type/version in `build.gradle.kts` to match your IDE.
 ```text
 src/main/
 ├── resources/META-INF/plugin.xml     # services, configurable, actions
-└── kotlin/com/api/idea/
-    ├── ApiSettings*.kt               # CLI path setting (Settings → Tools → api)
-    ├── ApiCli.kt                     # pure helpers: formats, arg building
-    └── actions/ApiActions.kt         # convert/preview/list actions, runCli
+└── kotlin/com/openapi/idea/
+    ├── OpenApiSettings*.kt               # CLI path setting (Settings → Tools → open.api)
+    ├── OpenApiCli.kt                     # pure helpers: formats, arg building
+    └── actions/OpenApiActions.kt         # convert/preview/list actions, runCli
 ```

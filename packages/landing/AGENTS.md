@@ -1,8 +1,9 @@
-# AGENTS.md — api landing page
+# AGENTS.md — open.api landing page
 
 Next.js 16 (App Router) static-export site + Tailwind CSS v4 + DaisyUI, deployed
-to GitHub Pages at `https://hieudoanm.github.io/api` (project site —
-`basePath: "/api"`). See the root `AGENTS.md` for repository-wide conventions.
+to GitHub Pages at `https://hieudoanm.github.io/open.api` (project site —
+`basePath: "/open.api"`). See the root `AGENTS.md` for repository-wide
+conventions.
 
 ## Layout
 
@@ -10,24 +11,25 @@ to GitHub Pages at `https://hieudoanm.github.io/api` (project site —
   quickstart terminals, CTA, footer)
 - `src/app/app/` — browser apps hub (`/app/`) linking to:
   - `app/converter/` (`/app/converter/`) — paste/drop OpenAPI specs and download
-    converted API client files (10 formats) via the WASM build of `api-core`
+    converted API client files (10 formats) via the WASM build of
+    `open-api-core`
   - `app/previewer/` (`/app/previewer/`) — paste/drop OpenAPI specs and
     download/preview standalone HTML docs (Swagger UI, ReDoc, Scalar, Stoplight
     Elements, RapiDoc) via the same WASM build
   - `app/converter.tsx`, `app/previewer/previewer.tsx`, `app/shared.ts` — the
     client components behind those routes
-- `@api/wasm` — workspace dependency backed by `crates/api-wasm`; its generated
-  `pkg/` bindings are gitignored and built with `make build-wasm` (needs the
-  `wasm32-unknown-unknown` Rust target and `wasm-bindgen` CLI)
+- `@open-api/wasm` — workspace dependency backed by `crates/open-api-wasm`; its
+  generated `pkg/` bindings are gitignored and built with `make build-wasm`
+  (needs the `wasm32-unknown-unknown` Rust target and `wasm-bindgen` CLI)
 - `src/app/docs/[[...slug]]/page.tsx` — docs catch-all; renders every Markdown
-  file under `docs/` as a static page at `/api/docs/<path>/`
+  file under `docs/` as a static page at `/open.api/docs/<path>/`
 - `src/app/globals.css` — `@import 'tailwindcss'` + official plugins only:
-  `@tailwindcss/typography` for docs prose and DaisyUI with a custom `api` theme
-  (monochrome `primary`, see Styling below)
+  `@tailwindcss/typography` for docs prose and DaisyUI with a custom `open-api`
+  theme (monochrome `primary`, see Styling below)
 - `src/lib/docs.ts` — Markdown → HTML pipeline (`marked`), relative-link
-  rewriting to `/api/docs/*`, GitHub-style heading ids
+  rewriting to `/open.api/docs/*`, GitHub-style heading ids
 - `docs/` — documentation source
-- `public/` — static assets served under `/api/`
+- `public/` — static assets served under `/open.api/`
 - `src/app/icon.svg`, `src/app/favicon.ico` — Next metadata file conventions
 
 ## Commands
@@ -35,13 +37,13 @@ to GitHub Pages at `https://hieudoanm.github.io/api` (project site —
 ```sh
 cd packages/landing
 pnpm install
-pnpm run dev     # dev server (basePath applies: /api/)
+pnpm run dev     # dev server (basePath applies: /open.api/)
 pnpm run build   # static export → out/ (uploaded to Pages by CI)
 pnpm run lint && pnpm run typecheck && pnpm run test
 pnpm run test:coverage   # vitest + v8 coverage; thresholds 80% (stmts/branch/funcs/lines)
 
-# rebuild the wasm package consumed by /app (from repo root or crates/api-wasm)
-pnpm --filter @api/wasm run build:wasm
+# rebuild the wasm package consumed by /app (from repo root or crates/open-api-wasm)
+pnpm --filter @open-api/wasm run build:wasm
 ```
 
 ## Conventions
@@ -51,19 +53,19 @@ pnpm --filter @api/wasm run build:wasm
   add other typefaces.
 - **Keep `output: "export"`** — the site must build to static HTML; no server
   features, no API routes, no `next/image` optimization.
-- **`basePath`/`assetPrefix` are `/api` in production only** (`''` in dev — see
-  `next.config.ts`). `next/link` and metadata get it automatically; raw
+- **`basePath`/`assetPrefix` are `/open.api` in production only** (`''` in dev —
+  see `next.config.ts`). `next/link` and metadata get it automatically; raw
   `<a href>` and generated HTML links must include it via the
-  `process.env.NODE_ENV === 'production' ? '/api' : ''` pattern (see `BASE_PATH`
-  in `src/lib/docs.ts`, `INDEX_URL` in `src/components/molecules/DocsSearch.tsx`
-  → `/api/api/search-index`).
+  `process.env.NODE_ENV === 'production' ? '/open.api' : ''` pattern (see
+  `BASE_PATH` in `src/lib/docs.ts`, `INDEX_URL` in
+  `src/components/molecules/DocsSearch.tsx` → `/open.api/api/search-index`).
 - **Always use `next/link` `Link` for internal navigation**, never raw `<a>` —
   raw `<a>` skips basePath handling and client-side routing. `<a>` is only for
   external links (`target="_blank" rel="noreferrer"`).
 - **DaisyUI + Tailwind v4** — `globals.css` has only `@import 'tailwindcss'`
-  plus official plugins; the `api-light`/`api-dark` themes (set via `data-theme`
-  on `<html>`) are monochrome (white-ish/black-ish greys, shared with obrian;
-  red reserved for `error` only, buttons fully rounded and flat via
+  plus official plugins; the `open-api-light`/`open-api-dark` themes (set via
+  `data-theme` on `<html>`) are monochrome (white-ish/black-ish greys, shared
+  with obrian; red reserved for `error` only, buttons fully rounded and flat via
   `--radius-selector: 9999px` + `--depth: 0`). Use DaisyUI components (`btn`,
   `badge`, `card`) and theme tokens (`bg-base-100`, `text-base-content`,
   `text-primary`, `bg-primary/10`) — no custom CSS.
@@ -74,7 +76,7 @@ pnpm --filter @api/wasm run build:wasm
   `pnpm install --frozen-lockfile` against `pnpm-lock.yaml` — commit lockfile
   changes.
 - **Deploy:** CI builds `out/` and uploads via `upload-pages-artifact` +
-  `deploy-pages` (see `.github/workflows/ci.yaml`, `landing-*` jobs).
+  `deploy-pages` (see `.github/workflows/ci-landing.yaml`).
 - **Coverage:** keep test coverage at or above 80% for new and changed code —
   `pnpm run test:coverage` enforces 80% on statements, branches, functions and
   lines (vitest v8 thresholds in `vitest.config.ts`).

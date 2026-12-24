@@ -48,8 +48,8 @@ const ApisPage: FC = () => (
         </h2>
         <p className="text-base-content/60 mt-1 text-sm">
           Convert any of these specs locally with{' '}
-          <code>api convert spec.yaml --format all</code> — or try it right here
-          in the browser.
+          <code>open-api convert spec.yaml --format all</code> — or try it right
+          here in the browser.
         </p>
       </div>
       <div className="flex gap-2">

@@ -1,19 +1,19 @@
 # 04 — Architecture
 
-- **`crates/api-core`** owns everything: OpenAPI parsing, `$ref` handling,
+- **`crates/open-api-core`** owns everything: OpenAPI parsing, `$ref` handling,
   the intermediate collection model (`model.rs`), and every emitter under
   `formats/` (`convert.rs` registers them).
-- **`crates/api-cli`** is a thin binary over `api-core`: argument parsing,
+- **`crates/open-api-cli`** is a thin binary over `open-api-core`: argument parsing,
   file/stdin input, `--out` layout, exit codes.
-- **`crates/api-mcp`** exposes `api-core` as MCP tools over newline-delimited
+- **`crates/open-api-mcp`** exposes `open-api-core` as MCP tools over newline-delimited
   JSON-RPC 2.0 on stdio.
-- **`crates/api-wasm`** wraps `api-core` for `wasm32`; `pnpm --filter
-@api/wasm run build:wasm` emits `pkg/` consumed by `packages/landing` as
-  `@api/wasm`.
+- **`crates/open-api-wasm`** wraps `open-api-core` for `wasm32`; `pnpm --filter
+@open-api/wasm run build:wasm` emits `pkg/` consumed by `packages/landing` as
+  `@open-api/wasm`.
 - **Editor extensions** (`packages/extensions/{vscode,zed,jetbrains}`) drive
   the CLI or the WASM package; none reimplement conversion.
 - **`packages/landing`** is a Next.js static export (`output: "export"`,
-  `basePath: /api`) hosting marketing pages, docs, and the two web apps.
+  `basePath: /open.api`) hosting marketing pages, docs, and the two web apps.
 
 ---
 
@@ -23,7 +23,7 @@
 OpenAPI spec (JSON/YAML, file | stdin)
         │
         ▼
-api-core parser ──► spec model ──► $ref resolution
+open-api-core parser ──► spec model ──► $ref resolution
         │
         ▼
 intermediate collection model  (model.rs — format-neutral)
@@ -33,19 +33,19 @@ intermediate collection model  (model.rs — format-neutral)
         ├──► preview emitters: swagger-ui, redoc, scalar, stoplight, rapidoc
         │
         ▼
-api-cli (FS/stdin → --out)   api-mcp (JSON-RPC stdio)   api-wasm (@api/wasm)
+open-api-cli (FS/stdin → --out)   open-api-mcp (JSON-RPC stdio)   open-api-wasm (@open-api/wasm)
 ```
 
 ## Crate boundaries
 
-| Crate      | Responsibility                    | Depends on |
-| ---------- | --------------------------------- | ---------- |
-| `api-core` | Parse, model, all emitters        | —          |
-| `api-cli`  | Args, IO, exit codes              | api-core   |
-| `api-mcp`  | MCP JSON-RPC tool surface         | api-core   |
-| `api-wasm` | wasm-bindgen facade → `@api/wasm` | api-core   |
+| Crate           | Responsibility                         | Depends on    |
+| --------------- | -------------------------------------- | ------------- |
+| `open-api-core` | Parse, model, all emitters             | —             |
+| `open-api-cli`  | Args, IO, exit codes                   | open-api-core |
+| `open-api-mcp`  | MCP JSON-RPC tool surface              | open-api-core |
+| `open-api-wasm` | wasm-bindgen facade → `@open-api/wasm` | open-api-core |
 
-Dependency rule: nothing outside `api-core` knows about OpenAPI or the
+Dependency rule: nothing outside `open-api-core` knows about OpenAPI or the
 collection model; surfaces only marshal inputs/outputs.
 
 ## Key decisions
@@ -54,7 +54,7 @@ collection model; surfaces only marshal inputs/outputs.
   - registration in `formats/mod.rs` and `convert.rs` + `ClientFormat`
     variant in `model.rs`.
 - **Single engine, many surfaces:** CLI, MCP, WASM and editor extensions
-  share `api-core`, so behaviour cannot drift between them.
+  share `open-api-core`, so behaviour cannot drift between them.
 - **Static-first web:** the landing site is a static export; the converter
   apps run WASM client-side — no server component, no uploads.
 

@@ -1,12 +1,13 @@
 # OpenAPI support
 
-api accepts OpenAPI **3.x** documents in JSON or YAML. Swagger / OpenAPI 2.0
-specs are rejected with an `UnsupportedVersion` error — convert them first with
-a tool like [swagger2openapi](https://www.npmjs.com/package/swagger2openapi).
+open.api accepts OpenAPI **3.x** documents in JSON or YAML. Swagger / OpenAPI
+2.0 specs are rejected with an `UnsupportedVersion` error — convert them first
+with a tool like
+[swagger2openapi](https://www.npmjs.com/package/swagger2openapi).
 
 ## What is mapped
 
-| OpenAPI concept                    | api collection                                       |
+| OpenAPI concept                    | open.api collection                                  |
 | ---------------------------------- | ---------------------------------------------------- |
 | `info.title` / `info.version`      | collection name and version                          |
 | `servers[].url`                    | request base URL (with `servers` variables resolved) |

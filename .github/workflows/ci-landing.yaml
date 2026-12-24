@@ -72,24 +72,24 @@ jobs:
       - name: Cache cargo
         uses: Swatinem/rust-cache@v2.9.3
 
-      - name: Build api-wasm package
-        working-directory: crates/api-wasm
+      - name: Build open-api-wasm package
+        working-directory: crates/open-api-wasm
         run: make build-wasm
 
       - name: Install workspace dependencies
         run: pnpm install --frozen-lockfile
 
       - name: Typecheck landing
-        run: pnpm --filter @api/landing run typecheck
+        run: pnpm --filter @open-api/landing run typecheck
 
       - name: Lint landing
-        run: pnpm --filter @api/landing run lint
+        run: pnpm --filter @open-api/landing run lint
 
       - name: Test landing
-        run: pnpm --filter @api/landing run test
+        run: pnpm --filter @open-api/landing run test
 
       - name: Build landing (Next.js static export)
-        run: pnpm --filter @api/landing run build
+        run: pnpm --filter @open-api/landing run build
 
       - name: Delete stale Pages artifacts
         uses: actions/github-script@v9.0.0

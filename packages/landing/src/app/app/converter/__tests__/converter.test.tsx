@@ -53,7 +53,7 @@ const openapiInfoMock = wasmMocks.openapiInfo;
 const convertMock = wasmMocks.convert;
 const convertAllMock = wasmMocks.convertAll;
 
-vi.mock('@api/wasm', () => ({
+vi.mock('@open-api/wasm', () => ({
   default: wasmMocks.init,
   init: wasmMocks.init,
   convert: wasmMocks.convert,

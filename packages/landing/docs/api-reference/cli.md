@@ -1,9 +1,9 @@
 # CLI reference
 
 ```text
-api convert <spec> [options]
-api preview <spec> [options]
-api run <file.http> [options]
+open-api convert <spec> [options]
+open-api preview <spec> [options]
+open-api run <file.http> [options]
 ```
 
 `convert` emits API client collections; `preview` emits standalone HTML
@@ -11,7 +11,7 @@ documentation pages. Each command only accepts formats from its own group —
 `convert` rejects preview formats and vice versa. `run` executes requests from a
 `.http` file (the REST Client / JetBrains Http Client format).
 
-## `api run`
+## `open-api run`
 
 Executes every request in a `.http` file — or a single one selected by
 `-r`/`--request` (request name or 1-based index; default: all).
@@ -38,13 +38,13 @@ requests have run.
 
 ```sh
 # Run every request in a file
-api run ./requests.http
+open-api run ./requests.http
 
 # Run one request, overriding a variable
-api run ./requests.http -r "Create user" -v host=staging.api.dev
+open-api run ./requests.http -r "Create user" -v host=staging.api.dev
 
 # Load shared secrets from an env file, JSON output for scripting
-api run ./requests.http --env-file .env --json
+open-api run ./requests.http --env-file .env --json
 ```
 
 ## Arguments
@@ -58,7 +58,7 @@ api run ./requests.http --env-file .env --json
 | Flag               | Description                                                                                                                                                                                                                                              |
 | ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `-f`, `--format`   | `convert`: `postman`, `bruno`, `insomnia`, `hoppscotch`, `rest-client`, `thunder-client`, `yaak`, `hurl`, `kreya`, `curl`, `all` (default: `postman`). `preview`: `swagger-ui`, `redoc`, `scalar`, `stoplight`, `rapidoc`, `all` (default: `swagger-ui`) |
-| `-o`, `--out`      | Output directory (`convert` default: `./api-collections`; `preview` default: `./api-docs`); `--output` is also accepted                                                                                                                                  |
+| `-o`, `--out`      | Output directory (`convert` default: `./open-api-collections`; `preview` default: `./open-api-docs`); `--output` is also accepted                                                                                                                        |
 | `--name <name>`    | Collection name override (default: `info.title`)                                                                                                                                                                                                         |
 | `--base-url <url>` | `convert` only — override the server URL for all requests                                                                                                                                                                                                |
 
@@ -69,7 +69,7 @@ api run ./requests.http --env-file .env --json
 | `-h`, `--help`    | Print help    |
 | `-V`, `--version` | Print version |
 
-`api formats` lists every supported format name (client and preview).
+`open-api formats` lists every supported format name (client and preview).
 
 ## Exit codes
 
@@ -83,17 +83,17 @@ api run ./requests.http --env-file .env --json
 
 ```sh
 # Convert a local YAML spec to a Postman collection
-api convert ./openapi.yaml
+open-api convert ./openapi.yaml
 
 # Emit all client formats into ./dist
-api convert ./openapi.json --format all --out ./dist
+open-api convert ./openapi.json --format all --out ./dist
 
 # Convert from stdin
-cat openapi.yaml | api convert - --format bruno --out ./dist
+cat openapi.yaml | open-api convert - --format bruno --out ./dist
 
 # Bruno collection named after the API, pointed at staging
-api convert openapi.yaml --format bruno --name acme --base-url https://staging.acme.dev/v1
+open-api convert openapi.yaml --format bruno --name acme --base-url https://staging.acme.dev/v1
 
 # Generate browsable API docs (Swagger UI, ReDoc, Scalar, Stoplight, RapiDoc)
-api preview openapi.yaml --format all --out ./docs
+open-api preview openapi.yaml --format all --out ./docs
 ```

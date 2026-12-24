@@ -1,0 +1,16 @@
+[package]
+name = "open-api-cli"
+description = "Command-line interface for converting OpenAPI specs to API client collections"
+version.workspace = true
+edition.workspace = true
+
+[[bin]]
+name = "open-api"
+path = "src/main.rs"
+
+[dependencies]
+open-api-core = { path = "../open-api-core" }
+open-api-mcp = { path = "../open-api-mcp" }
+anyhow.workspace = true
+clap.workspace = true
+serde_json.workspace = true

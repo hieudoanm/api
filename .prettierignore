@@ -11,5 +11,5 @@ playwright-report/
 e2e/artifacts/
 **/.intellijPlatform/
 *.tsbuildinfo
-crates/api-wasm/pkg/
+crates/open-api-wasm/pkg/
 .tracers/

@@ -1,24 +1,24 @@
-// api — Zed extension.
+// open.api — Zed extension.
 //
 // Zed's extension API has no file-write surface for worktrees (only
 // read-text-file, process spawn, downloads into the extension dir, and
-// slash-command text output), so the extension embeds `api-core` directly and
+// slash-command text output), so the extension embeds `open-api-core` directly and
 // returns the converted files' contents as slash-command text — the assistant
 // (or the user) can then write them where needed.
 //
 // Commands:
-//   /api <spec.yaml|json> [format|all]  convert and emit files as text
-//   /api-formats                        list supported formats
+//   /open-api <spec.yaml|json> [format|all]  convert and emit files as text
+//   /open-api-formats                        list supported formats
 
-use api_core::{
+use open_api_core::{
     convert_openapi, convert_openapi_all, parse_http, prepare_http, select_http, ClientFormat,
     ConvertOptions, HttpRequest,
 };
 use zed_extension_api::{self as zed, http_client};
 
-struct ApiExtension;
+struct OpenApiExtension;
 
-impl zed::Extension for ApiExtension {
+impl zed::Extension for OpenApiExtension {
     fn new() -> Self {
         Self
     }
@@ -30,9 +30,9 @@ impl zed::Extension for ApiExtension {
         worktree: Option<&zed::Worktree>,
     ) -> zed::Result<zed::SlashCommandOutput> {
         match command.name.as_str() {
-            "api" => convert(&args, worktree),
-            "api-formats" => Ok(formats_output()),
-            "api-run" => run_http(&args, worktree),
+            "open-api" => convert(&args, worktree),
+            "open-api-formats" => Ok(formats_output()),
+            "open-api-run" => run_http(&args, worktree),
             other => Err(format!("unknown command: {other}")),
         }
     }
@@ -42,8 +42,8 @@ impl zed::Extension for ApiExtension {
         command: zed::SlashCommand,
         args: Vec<String>,
     ) -> zed::Result<Vec<zed::SlashCommandArgumentCompletion>> {
-        // /api <spec> [format] — complete format names for the second arg.
-        if command.name == "api" && args.len() == 1 {
+        // /open-api <spec> [format] — complete format names for the second arg.
+        if command.name == "open-api" && args.len() == 1 {
             return Ok(ClientFormat::ALL
                 .iter()
                 .map(|format| zed::SlashCommandArgumentCompletion {
@@ -65,7 +65,7 @@ fn formats_output() -> zed::SlashCommandOutput {
         .join(", ");
     zed::SlashCommandOutput {
         text: format!(
-            "api supports these formats: {list}\n\nUse `/api <spec> [format|all]` to convert."
+            "open.api supports these formats: {list}\n\nUse `/open-api <spec> [format|all]` to convert."
         ),
         sections: vec![],
     }
@@ -77,7 +77,7 @@ fn convert(
 ) -> zed::Result<zed::SlashCommandOutput> {
     let rel = args
         .first()
-        .ok_or("usage: /api <spec.json|yaml> [format|all]")?;
+        .ok_or("usage: /open-api <spec.json|yaml> [format|all]")?;
     let lower = rel.to_lowercase();
     if !(lower.ends_with(".json") || lower.ends_with(".yaml") || lower.ends_with(".yml")) {
         return Err("expected a .json, .yaml or .yml OpenAPI spec path".into());
@@ -98,7 +98,7 @@ fn convert(
         Some("all") => convert_openapi_all(&source, &options).map_err(|e| e.to_string())?,
         Some(name) => {
             let format = ClientFormat::parse(name)
-                .ok_or_else(|| format!("unsupported format: {name} (try /api-formats)"))?;
+                .ok_or_else(|| format!("unsupported format: {name} (try /open-api-formats)"))?;
             convert_openapi(&source, format, &options).map_err(|e| e.to_string())?
         }
     };
@@ -135,7 +135,7 @@ fn run_http(
 ) -> zed::Result<zed::SlashCommandOutput> {
     let rel = args
         .first()
-        .ok_or("usage: /api-run <file.http> [request-name-or-index]")?;
+        .ok_or("usage: /open-api-run <file.http> [request-name-or-index]")?;
     if !rel.to_lowercase().ends_with(".http") && !rel.to_lowercase().ends_with(".rest") {
         return Err("expected a .http or .rest file path".into());
     }
@@ -212,4 +212,4 @@ fn run_http(
     })
 }
 
-zed::register_extension!(ApiExtension);
+zed::register_extension!(OpenApiExtension);
